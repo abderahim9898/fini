@@ -4,943 +4,978 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEBOLLINO | Production</title>
+<title>CEBOLLINO</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- padding:18px;
- background:#f4f7f5;
- color:#203c32;
- font-family:Arial,Tahoma,sans-serif;
+:root {
+  --green:#16834b;
+  --green-dark:#11663b;
+  --light:#f2f8f4;
+  --border:#e2eae5;
+  --text:#26352c;
+  --muted:#718078;
+  --red:#d94b4b;
 }
 
-.container{max-width:480px;margin:auto}
+* {box-sizing:border-box}
 
-header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:15px 2px 22px;
+body {
+  margin:0;
+  padding:18px 12px 35px;
+  background:#f5f7f5;
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
 }
 
-.logo{
- font-size:21px;
- font-weight:800;
- letter-spacing:1px;
- color:#176b55;
+.container {
+  max-width:480px;
+  margin:auto;
 }
 
-.subtitle{
- font-size:12px;
- color:#84948c;
- margin-top:5px;
+.header {
+  text-align:center;
+  padding:15px 0 22px;
 }
 
-.card{
- background:white;
- border:1px solid #e9efeb;
- border-radius:15px;
- padding:19px;
- margin-bottom:14px;
+.logo {
+  width:55px;
+  height:55px;
+  margin: auto auto 10px;
+  border-radius:17px;
+  background:var(--green);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:27px;
 }
 
-.section-title{
- font-size:14px;
- font-weight:bold;
- margin:0 0 17px;
+.header h1 {
+  margin:0;
+  font-size:23px;
+  letter-spacing:1px;
 }
 
-label{
- display:block;
- font-size:12px;
- color:#74847b;
- margin-bottom:7px;
+.header p {
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:13px;
 }
 
-input{
- width:100%;
- height:47px;
- padding:10px 13px;
- border:1px solid #e1e9e4;
- border-radius:9px;
- background:#fbfcfb;
- font-size:15px;
- color:#203c32;
- outline:none;
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 3px 12px rgba(0,0,0,.025);
 }
 
-input:focus{border-color:#176b55}
+.field {margin-bottom:16px}
+.field:last-child {margin-bottom:0}
 
-.field{margin-bottom:15px}
-
-.types{display:flex;gap:9px}
-
-button{
- border:0;
- border-radius:9px;
- padding:13px;
- font-size:14px;
- font-weight:bold;
- cursor:pointer;
- transition:.2s;
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
 }
 
-.types button{
- flex:1;
- background:#f1f5f2;
- color:#65776d;
- border:1px solid #e7eee9;
+input {
+  width:100%;
+  height:47px;
+  padding:0 13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  color:var(--text);
+  font-size:15px;
+  outline:none;
 }
 
-.types button.active{
- background:#176b55;
- color:white;
- border-color:#176b55;
+input:focus {border-color:var(--green)}
+
+.type-buttons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
-.primary{
- width:100%;
- background:#176b55;
- color:white;
+.type-btn {
+  height:45px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:white;
+  font-weight:bold;
+  color:var(--text);
+  cursor:pointer;
 }
 
-.secondary{
- background:#edf3ef;
- color:#176b55;
+.type-btn.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
 }
 
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.main-button{margin-top:5px;height:49px;font-size:15px}
-
-.hidden{display:none!important}
-
-.progress{
- height:5px;
- background:#edf1ee;
- border-radius:10px;
- overflow:hidden;
- margin-bottom:20px;
+.primary {
+  width:100%;
+  min-height:48px;
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.progress-bar{
- height:100%;
- width:0%;
- background:#176b55;
- transition:.3s;
+.primary:active {background:var(--green-dark)}
+
+.secondary {
+  width:100%;
+  min-height:45px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:white;
+  color:var(--text);
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.step-info{
- font-size:12px;
- color:#91a097;
- margin-bottom:13px;
+.question-card {
+  text-align:center;
+  padding:23px 17px;
 }
 
-.question{
- text-align:center;
- font-size:19px;
- font-weight:bold;
- line-height:1.8;
- min-height:65px;
- display:flex;
- justify-content:center;
- align-items:center;
+.step {
+  color:var(--green);
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
 }
 
-.mic{
- width:68px;
- height:68px;
- margin:20px auto;
- border-radius:50%;
- background:#e9f4ee;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:27px;
- color:#176b55;
+.question {
+  font-size:21px;
+  font-weight:bold;
+  line-height:1.7;
+  margin:0 0 22px;
 }
 
-.listening{animation:pulse 1.2s infinite}
-
-@keyframes pulse{
- 0%{box-shadow:0 0 0 0 #176b5540}
- 70%{box-shadow:0 0 0 15px #176b5500}
- 100%{box-shadow:0 0 0 0 #176b5500}
+.mic {
+  width:76px;
+  height:76px;
+  margin:0 auto 12px;
+  border:0;
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  font-size:31px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
-.status{
- text-align:center;
- color:#829188;
- font-size:12px;
- min-height:20px;
+.mic.listening {
+  background:#d94b4b;
+  animation:pulse 1.2s infinite;
 }
 
-.record-button{
- height:49px;
- font-size:15px;
+@keyframes pulse {
+  0% {box-shadow:0 0 0 0 rgba(217,75,75,.3)}
+  70% {box-shadow:0 0 0 15px rgba(217,75,75,0)}
+  100% {box-shadow:0 0 0 0 rgba(217,75,75,0)}
 }
 
-.result{
- text-align:center;
- padding:18px 10px;
- background:#f4f8f5;
- border-radius:12px;
- margin:17px 0;
+.hint {
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
 }
 
-.result-label{
- font-size:12px;
- color:#819188;
+.status {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:13px;
+  min-height:20px;
 }
 
-.result-number{
- font-size:34px;
- font-weight:bold;
- color:#176b55;
- margin:9px 0;
- direction:ltr;
+.result-number {
+  background:var(--light);
+  border:1px solid #dcebe1;
+  border-radius:13px;
+  padding:17px;
+  margin:18px 0;
 }
 
-.result-unit{
- font-size:13px;
- color:#829188;
+.result-number strong {
+  display:block;
+  font-size:32px;
+  color:var(--green);
+  direction:ltr;
 }
 
-.confirm-actions{
- display:flex;
- gap:9px;
- margin-top:15px;
+.result-number span {
+  font-size:12px;
+  color:var(--muted);
 }
 
-.confirm-actions button{flex:1}
-
-.report{
- direction:ltr;
- text-align:left;
- white-space:pre-wrap;
- background:#f5f8f6;
- padding:15px;
- border-radius:10px;
- font-size:13px;
- line-height:2;
- color:#344b40;
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
 }
 
-.record{
- border-bottom:1px solid #edf1ee;
- padding:12px 0;
+.actions button {
+  min-height:46px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.record:last-child{border:0}
+.hidden {display:none!important}
 
-.record summary{
- font-size:13px;
- font-weight:bold;
- cursor:pointer;
+.report {
+  direction:ltr;
+  text-align:left;
+  white-space:pre-wrap;
+  background:#f7faf8;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
-.small{font-size:11px;color:#91a097}
+.section-title {
+  font-size:16px;
+  margin:0 0 14px;
+}
 
-.footer{
- text-align:center;
- font-size:11px;
- color:#a1aea6;
- padding:10px;
+.record {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  margin-top:10px;
+}
+
+.record-date {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.record-preview {
+  direction:ltr;
+  text-align:left;
+  font-size:13px;
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+
+.record-actions {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+.record-actions button {
+  flex:1;
+  min-height:37px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  cursor:pointer;
+}
+
+.footer {
+  text-align:center;
+  color:#9aa69e;
+  font-size:11px;
+  padding:12px;
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<header>
- <div>
-  <div class="logo">CEBOLLINO</div>
-  <div class="subtitle">GESTION DE PRODUCTION</div>
- </div>
- <div style="font-size:25px">🌱</div>
+<header class="header">
+  <div class="logo">🌱</div>
+  <h1>CEBOLLINO</h1>
+  <p>Gestion des rendements agricoles</p>
 </header>
 
-<!-- البيانات الأساسية -->
-<div class="card" id="setup">
+<section class="card" id="setup">
 
- <div class="section-title">Nouveau rapport</div>
-
- <div class="field">
-  <label>DATE DE TRAVAIL</label>
-  <input type="date" id="workDate">
- </div>
-
- <div class="field">
-  <label>NOM DE LA PARCELLE</label>
-  <input type="text" id="parcel" placeholder="Nom de la parcelle">
- </div>
-
- <div class="field">
-  <label>TYPE DE PRODUCTION</label>
-  <div class="types">
-   <button id="brutBtn" class="active"
-    onclick="setType('BRUT')">BRUT</button>
-   <button id="finiBtn"
-    onclick="setType('FINI')">FINI</button>
-  </div>
- </div>
-
- <button class="primary main-button" onclick="start()">
-  Commencer
- </button>
-
-</div>
-
-<!-- التسجيل الصوتي -->
-<div class="card hidden" id="voiceCard">
-
- <div class="progress">
-  <div class="progress-bar" id="progress"></div>
- </div>
-
- <div class="step-info" id="stepInfo"></div>
-
- <div class="question" id="question"></div>
-
- <div class="mic" id="mic">🎙️</div>
-
- <div class="status" id="status">
-  استمع إلى السؤال ثم اضغط للتسجيل.
- </div>
-
- <button id="recordBtn"
-  class="primary record-button"
-  style="margin-top:15px"
-  onclick="listen()">
-  🎙️ اضغط للتسجيل
- </button>
-
- <div id="confirmArea" class="hidden">
-
-  <div class="result">
-   <div class="result-label">RÉPONSE REÇUE</div>
-   <div class="result-number" id="number"></div>
-   <div class="result-unit" id="unit"></div>
+  <div class="field">
+    <label for="workDate">تاريخ العمل</label>
+    <input type="date" id="workDate">
   </div>
 
-  <div class="confirm-actions">
-   <button class="primary" onclick="confirmValue()">
-    ✓ تأكيد
-   </button>
-
-   <button class="secondary" onclick="retry()">
-    ↻ إعادة المحاولة
-   </button>
+  <div class="field">
+    <label for="parcel">اسم البقعة</label>
+    <input type="text" id="parcel" placeholder="أدخل اسم البقعة">
   </div>
 
- </div>
+  <div class="field">
+    <label>نوع التقرير</label>
+    <div class="type-buttons">
+      <button class="type-btn active" id="brutBtn"
+        onclick="selectType('BRUT')">BRUT</button>
+      <button class="type-btn" id="finiBtn"
+        onclick="selectType('FINI')">FINI</button>
+    </div>
+  </div>
 
- <button class="secondary"
-  style="width:100%;margin-top:12px"
-  onclick="repeatQuestion()">
-  🔊 إعادة السؤال
- </button>
+  <button class="primary" onclick="startReport()">بدء التسجيل</button>
+</section>
 
-</div>
+<section class="card question-card hidden" id="questionSection">
+  <div class="step" id="stepText"></div>
+  <p class="question" id="questionText"></p>
 
-<!-- التقرير النهائي -->
-<div class="card hidden" id="reportCard">
+  <button class="mic" id="micButton" onclick="listen()">🎙️</button>
+  <p class="hint">اضغط على الميكروفون للإجابة بالصوت</p>
 
- <div class="section-title">Rapport terminé</div>
+  <div class="status" id="status"></div>
 
- <div class="report" id="report"></div>
+  <div id="confirmation" class="hidden">
+    <div class="result-number">
+      <strong id="recognizedValue">0</strong>
+      <span id="recognizedUnit"></span>
+    </div>
 
- <button class="primary"
-  style="width:100%;margin-top:15px"
-  onclick="saveReport()">
-  Enregistrer le rapport
- </button>
+    <div class="actions">
+      <button class="primary" onclick="confirmValue()">تأكيد</button>
+      <button class="secondary" onclick="retry()">إعادة المحاولة</button>
+    </div>
+  </div>
+</section>
 
- <button class="secondary"
-  style="width:100%;margin-top:9px"
-  onclick="copyReport()">
-  Copier le rapport
- </button>
+<section class="card hidden" id="reportSection">
+  <h3 class="section-title">التقرير النهائي</h3>
+  <div class="report" id="reportText"></div>
 
- <button class="secondary"
-  style="width:100%;margin-top:9px"
-  onclick="newReport()">
-  Nouveau rapport
- </button>
+  <div style="display:grid;gap:9px;margin-top:15px">
+    <button class="primary" onclick="copyReport()">نسخ التقرير</button>
+    <button class="secondary" onclick="newReport()">تقرير جديد</button>
+  </div>
+</section>
 
- <div class="status" id="saveStatus"></div>
+<section class="card" id="historySection">
+  <h3 class="section-title">التقارير السابقة</h3>
+  <div id="historyList"></div>
+</section>
 
-</div>
-
-<!-- السجلات السابقة -->
-<div class="card">
- <div class="section-title">Historique</div>
- <div id="records" class="small">
-  Aucun rapport enregistré.
- </div>
-</div>
-
-<div class="footer">
- CEBOLLINO PRODUCTION MANAGEMENT
-</div>
-
+<div class="footer">CEBOLLINO · Gestion agricole</div>
 </div>
 
 <script>
+const $ = id => document.getElementById(id);
 
-let type="BRUT";
-let steps=[];
-let current=0;
-let currentValue=null;
-let recognition=null;
-let finalReport="";
-let saved=false;
-let recording=false;
+$("workDate").value = new Date().toISOString().slice(0,10);
 
-const answers={};
+let selectedType = "BRUT";
+let questions = [];
+let currentStep = 0;
+let answers = {};
+let currentValue = null;
+let recognition = null;
+let listeningNow = false;
+let currentReport = "";
 
-const fields={
- BRUT:[
-  {
-   key:"brut",
-   question:"ما كمية البروت بالكيلوغرام؟",
-   unit:"KG"
-  },
-  {
-   key:"surface",
-   question:"ما مساحة البقعة بالمتر المربع؟",
-   unit:"M²"
-  }
- ],
- FINI:[
-  {
-   key:"brut",
-   question:" ما كمية البروت بالكيلوغرام؟",
-   unit:"KG"
-  },
-  {
-   key:"fini",
-   question:"  ما كمية الفيني بالكيلوغرام؟",
-   unit:"KG"
-  },
-  {
-   key:"surface",
-   question:"ما مساحة البقعة بالمتر المربع؟",
-   unit:"M²"
-  }
- ]
-};
-
-const $=id=>document.getElementById(id);
-
-function setType(t){
-
- type=t;
-
- $("brutBtn").classList.toggle("active",t==="BRUT");
- $("finiBtn").classList.toggle("active",t==="FINI");
+function selectType(type) {
+  selectedType = type;
+  $("brutBtn").classList.toggle("active",type==="BRUT");
+  $("finiBtn").classList.toggle("active",type==="FINI");
 }
 
-function speak(text,callback){
-
- if(!window.speechSynthesis){
-  $("status").textContent="النطق الصوتي غير مدعوم.";
-  return;
- }
-
- speechSynthesis.cancel();
-
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang="ar-SA";
- msg.rate=.85;
-
- const voices=speechSynthesis.getVoices();
- const voice=voices.find(v=>v.lang.startsWith("ar"));
-
- if(voice)msg.voice=voice;
-
- if(callback)msg.onend=callback;
-
- speechSynthesis.speak(msg);
-}
-
-function start(){
-
- const date=$("workDate").value;
- const parcel=$("parcel").value.trim();
-
- if(!date){
-  alert("اختر تاريخ العمل.");
-  return;
- }
-
- if(!parcel){
-  alert("أدخل اسم البقعة.");
-  return;
- }
-
- Object.keys(answers).forEach(k=>delete answers[k]);
-
- steps=fields[type];
- current=0;
- saved=false;
- currentValue=null;
-
- $("setup").classList.add("hidden");
- $("reportCard").classList.add("hidden");
- $("voiceCard").classList.remove("hidden");
-
- ask();
-}
-
-function ask(){
-
- if(current>=steps.length){
-  finish();
-  return;
- }
-
- const item=steps[current];
-
- $("stepInfo").textContent=
- "QUESTION "+(current+1)+" / "+steps.length;
-
- $("progress").style.width=
- (current/steps.length*100)+"%";
-
- $("question").textContent=item.question;
-
- $("confirmArea").classList.add("hidden");
-
- $("recordBtn").classList.remove("hidden");
- $("recordBtn").disabled=false;
- $("recordBtn").textContent="🎙️ اضغط للتسجيل";
-
- $("mic").classList.remove("listening");
- $("mic").textContent="🎙️";
-
- $("status").textContent=
- "استمع إلى السؤال ثم اضغط للتسجيل.";
-
- speak(item.question);
-}
-
-function listen(){
-
- const SR=window.SpeechRecognition||
- window.webkitSpeechRecognition;
-
- if(!SR){
-  $("status").textContent=
-  "التعرف الصوتي غير مدعوم في هذا المتصفح.";
-  return;
- }
-
- if(recording)return;
-
- if(recognition){
-  try{recognition.abort();}catch(e){}
- }
-
- recognition=new SR();
-
- recognition.lang="ar-SA";
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.maxAlternatives=3;
-
- recording=true;
-
- $("recordBtn").disabled=true;
- $("recordBtn").textContent="جاري التسجيل...";
- $("mic").classList.add("listening");
- $("status").textContent="أستمع إليك الآن...";
-
- recognition.onresult=e=>{
-
-  const transcript=e.results[0][0].transcript;
-  const value=parseNumber(transcript);
-
-  recording=false;
-  $("mic").classList.remove("listening");
-
-  if(value===null||value<0){
-
-   $("status").textContent="لم أفهم الرقم. حاول مجدداً.";
-
-   $("recordBtn").disabled=false;
-   $("recordBtn").textContent="🎙️ إعادة التسجيل";
-
-   speak("لم أفهم الرقم، حاول مرة أخرى.");
-   return;
+function speak(text,callback) {
+  if (!window.speechSynthesis) {
+    $("status").textContent = "النطق الصوتي غير مدعوم.";
+    return;
   }
 
-  showValue(value);
- };
+  const tashkeel = {
+    "ما كمية البروت بالكيلوغرام؟":
+      "مَا كَمِّيَّةُ الْبْرُوتِ بِالْكِيلُوغْرَامِ؟",
 
- recognition.onerror=e=>{
+    "ما كمية الفيني بالكيلوغرام؟":
+      "مَا كَمِّيَّةُ الْفِينِي بِالْكِيلُوغْرَامِ؟",
 
-  recording=false;
+    "ما مساحة البقعة بالمتر المربع؟":
+      "مَا مِسَاحَةُ الْبُقْعَةِ بِالْمِتْرِ الْمُرَبَّعِ؟",
 
-  $("mic").classList.remove("listening");
-  $("recordBtn").disabled=false;
-  $("recordBtn").textContent="🎙️ إعادة التسجيل";
+    "هل الرقم صحيح؟":
+      "هَلِ الرَّقْمُ صَحِيحٌ؟",
 
-  $("status").textContent=
-   e.error==="not-allowed"||
-   e.error==="service-not-allowed"
-   ?"يرجى السماح باستخدام الميكروفون."
-   :"تعذر التقاط الصوت. حاول مجدداً.";
- };
+    "أعد الإجابة من فضلك.":
+      "أَعِدِ الْإِجَابَةَ مِنْ فَضْلِكَ.",
 
- recognition.onend=()=>{
+    "لم أفهم الرقم، حاول مرة أخرى.":
+      "لَمْ أَفْهَمِ الرَّقْمَ، حَاوِلْ مَرَّةً أُخْرَى.",
 
-  recording=false;
-  $("mic").classList.remove("listening");
+    "اكتمل التقرير بنجاح.":
+      "اِكْتَمَلَ التَّقْرِيرُ بِنَجَاحٍ."
+  };
 
-  if($("confirmArea").classList.contains("hidden")){
-   $("recordBtn").disabled=false;
-   $("recordBtn").textContent="🎙️ اضغط للتسجيل";
-  }
- };
+  speechSynthesis.cancel();
 
- try{
-  recognition.start();
- }catch(e){
-  recording=false;
-  $("recordBtn").disabled=false;
-  $("recordBtn").textContent="🎙️ إعادة التسجيل";
-  $("status").textContent="تعذر تشغيل الميكروفون.";
- }
+  const msg = new SpeechSynthesisUtterance(tashkeel[text] || text);
+  msg.lang = "ar-SA";
+  msg.rate = 0.82;
+  msg.pitch = 1;
+  msg.volume = 1;
+
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(v => v.lang === "ar-SA") ||
+                voices.find(v => v.lang.startsWith("ar"));
+
+  if (voice) msg.voice = voice;
+  if (callback) msg.onend = callback;
+
+  speechSynthesis.speak(msg);
 }
 
-function showValue(value){
+function startReport() {
+  const date = $("workDate").value;
+  const parcel = $("parcel").value.trim();
 
- currentValue=value;
-
- $("confirmArea").classList.remove("hidden");
- $("recordBtn").classList.add("hidden");
-
- $("number").textContent=
- value.toLocaleString("fr-FR");
-
- $("unit").textContent=steps[current].unit;
-
- $("status").textContent="هل الرقم صحيح؟";
-
- speak("هل الرقم "+value+" صحيح؟");
-}
-
-function confirmValue(){
-
- if(currentValue===null)return;
-
- answers[steps[current].key]=currentValue;
-
- currentValue=null;
-
- askNext();
-}
-
-function askNext(){
-
- current++;
-
- ask();
-}
-
-function retry(){
-
- currentValue=null;
-
- $("confirmArea").classList.add("hidden");
- $("recordBtn").classList.remove("hidden");
- $("recordBtn").disabled=false;
- $("recordBtn").textContent="🎙️ اضغط للتسجيل";
-
- $("status").textContent="أعد الإجابة من فضلك.";
-
- speak("أعد الإجابة من فضلك.");
-}
-
-function repeatQuestion(){
-
- if(current<steps.length){
-  speak(steps[current].question);
- }
-}
-
-function parseNumber(value){
-
- let s=value.toLowerCase();
-
- s=s.replace(/[٠-٩]/g,d=>
- "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-
- s=s.replace(/[٬،]/g,"");
- s=s.replace(/٫/g,".");
- s=s.replace(/,/g,".");
-
- let match=s.match(/-?\d+(?:\.\d+)?/);
-
- if(match){
-  const n=Number(match[0]);
-  return Number.isFinite(n)?n:null;
- }
-
- return arabicWordsToNumber(s);
-}
-
-function arabicWordsToNumber(text){
-
- const words={
-  "صفر":0,"واحد":1,"واحدة":1,"واحده":1,
-  "اثنان":2,"اثنين":2,"ثنين":2,"جوج":2,
-  "ثلاثة":3,"ثلاث":3,"ثلاثه":3,
-  "أربعة":4,"اربعة":4,"أربع":4,"ربعة":4,
-  "خمسة":5,"خمس":5,"خمسه":5,
-  "ستة":6,"ست":6,"سته":6,
-  "سبعة":7,"سبع":7,"سبعه":7,
-  "ثمانية":8,"ثمان":8,"تمانية":8,
-  "تسعة":9,"تسع":9,
-  "عشرة":10,"عشر":10,
-  "عشرين":20,"عشرون":20,"ثلاثين":30,
-  "أربعين":40,"خمسين":50,"ستين":60,
-  "سبعين":70,"ثمانين":80,"تسعين":90,
-  "مائة":100,"مئة":100,"مية":100,
-  "مئتين":200,"مائتين":200,
-  "ثلاثمائة":300,"أربعمائة":400,
-  "خمسمائة":500,"ستمائة":600,
-  "سبعمائة":700,"ثمانمائة":800,
-  "تسعمائة":900,
-  "ألف":1000,"ألفين":2000
- };
-
- const tokens=text
- .replace(/[،.]/g," ")
- .split(/\s+/)
- .filter(Boolean);
-
- let total=0;
- let group=0;
- let found=false;
-
- for(let i=0;i<tokens.length;i++){
-
-  let w=tokens[i];
-
-  if(w==="و")continue;
-
-  if(w==="فاصلة"||w==="فاصل"){
-
-   const decimal=tokens.slice(i+1)
-    .map(x=>words[x])
-    .filter(x=>x!==undefined)
-    .join("");
-
-   if(decimal.length){
-    return Number(total+group+"."+decimal);
-   }
-
-   return null;
+  if (!date || !parcel) {
+    alert("المرجو إدخال التاريخ واسم البقعة.");
+    return;
   }
 
-  if(words[w]!==undefined){
+  answers = {};
+  currentStep = 0;
 
-   const n=words[w];
-   found=true;
+  questions = [
+    {key:"brut",text:"ما كمية البروت بالكيلوغرام؟",unit:"kg"}
+  ];
 
-   if(n===1000){
-    total+=(group||1)*1000;
-    group=0;
-   }
-   else if(n===2000){
-    total+=2000;
-   }
-   else if(n>=100){
-    group+=n;
-   }
-   else{
-    group+=n;
-   }
+  if (selectedType === "FINI") {
+    questions.push({
+      key:"fini",
+      text:"ما كمية الفيني بالكيلوغرام؟",
+      unit:"kg"
+    });
   }
- }
 
- if(!found)return null;
+  questions.push({
+    key:"surface",
+    text:"ما مساحة البقعة بالمتر المربع؟",
+    unit:"m²"
+  });
 
- return total+group;
+  $("setup").classList.add("hidden");
+  $("historySection").classList.add("hidden");
+  $("reportSection").classList.add("hidden");
+  $("questionSection").classList.remove("hidden");
+
+  showQuestion();
 }
 
-function fmt(n){
+function showQuestion() {
+  const q = questions[currentStep];
 
- return Number(n).toLocaleString("fr-FR",{
-  maximumFractionDigits:2
- });
+  $("stepText").textContent =
+    `السؤال ${currentStep+1} من ${questions.length}`;
+
+  $("questionText").textContent = q.text;
+  $("recognizedUnit").textContent = q.unit;
+
+  $("confirmation").classList.add("hidden");
+  $("micButton").classList.remove("hidden");
+  $("micButton").classList.remove("listening");
+  $("micButton").textContent = "🎙️";
+
+  $("status").textContent = "";
+  currentValue = null;
+
+  speak(q.text);
 }
 
-function finish(){
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
- const brut=Number(answers.brut);
- const surface=Number(answers.surface);
- const fini=Number(answers.fini);
+  if (!SpeechRecognition) {
+    $("status").textContent =
+      "التعرف الصوتي غير مدعوم. جرّب Chrome.";
+    return;
+  }
 
- if(surface<=0||brut<=0||
-    (type==="FINI"&&fini<0)){
+  if (listeningNow) return;
 
-  alert("القيم المدخلة غير صالحة.");
-  return;
- }
+  recognition = new SpeechRecognition();
+  recognition.lang = "ar-SA";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 5;
 
- const lines=[
-  "DATE : "+$("workDate").value,
-  "PARCELLE : "+$("parcel").value.trim(),
-  "TYPE : "+type+" (CEBOLLINO)",
-  "SUPERFICIE : "+fmt(surface)+" m²",
-  "BRUT : "+fmt(brut)+" kg",
-  "RENDEMENT BRUT : "+fmt(brut/surface)+" kg/m²"
- ];
+  listeningNow = true;
 
- if(type==="FINI"){
+  $("micButton").classList.add("listening");
+  $("micButton").textContent = "●";
+  $("status").textContent = "أستمع الآن...";
 
-  lines.push(
-   "FINI : "+fmt(fini)+" kg",
-   "RENDEMENT FINI : "+fmt(fini/surface)+" kg/m²",
-   "ECART : "+fmt((fini/brut-1)*100)+"%"
-  );
- }
+  recognition.onresult = function(event) {
+    const alternatives = [];
 
- finalReport=lines.join("\n");
+    for (let i=0;i<event.results[0].length;i++) {
+      alternatives.push(event.results[0][i].transcript);
+    }
 
- $("progress").style.width="100%";
+    let value = null;
 
- $("voiceCard").classList.add("hidden");
- $("reportCard").classList.remove("hidden");
+    for (const phrase of alternatives) {
+      const parsed = parseNumber(phrase);
 
- $("report").textContent=finalReport;
+      if (parsed !== null && Number.isFinite(parsed) && parsed >= 0) {
+        value = parsed;
+        break;
+      }
+    }
 
- speak("اكتمل التقرير بنجاح. ");
+    if (value === null) {
+      $("status").textContent = "لم أفهم الرقم، حاول مرة أخرى.";
+      speak("لم أفهم الرقم، حاول مرة أخرى.");
+      return;
+    }
+
+    currentValue = value;
+
+    $("recognizedValue").textContent = formatNumber(value);
+    $("micButton").classList.add("hidden");
+    $("confirmation").classList.remove("hidden");
+    $("status").textContent = "تأكد من الرقم قبل المتابعة.";
+
+    speak("هل الرقم صحيح؟");
+  };
+
+  recognition.onerror = function(event) {
+    const messages = {
+      "not-allowed":"يرجى السماح باستخدام الميكروفون.",
+      "no-speech":"لم يتم التقاط أي صوت. حاول مرة أخرى.",
+      "network":"تعذر الاتصال بخدمة التعرف الصوتي.",
+      "audio-capture":"تعذر الوصول إلى الميكروفون."
+    };
+
+    $("status").textContent =
+      messages[event.error] || "حدث خطأ، حاول مرة أخرى.";
+
+    speak("أعد الإجابة من فضلك.");
+  };
+
+  recognition.onend = function() {
+    listeningNow = false;
+    $("micButton").classList.remove("listening");
+
+    if ($("confirmation").classList.contains("hidden")) {
+      $("micButton").textContent = "🎙️";
+    }
+  };
+
+  try {
+    recognition.start();
+  } catch(e) {
+    listeningNow = false;
+    $("status").textContent = "تعذر بدء التسجيل. حاول مرة أخرى.";
+    $("micButton").classList.remove("listening");
+    $("micButton").textContent = "🎙️";
+  }
 }
 
-function saveReport(){
-
- if(saved){
-  $("saveStatus").textContent="تم حفظ هذا التقرير مسبقاً.";
-  return;
- }
-
- const records=JSON.parse(
-  localStorage.getItem("cebollino_records")||"[]"
- );
-
- records.unshift({
-  date:$("workDate").value,
-  parcel:$("parcel").value.trim(),
-  type:type,
-  report:finalReport
- });
-
- localStorage.setItem(
-  "cebollino_records",
-  JSON.stringify(records)
- );
-
- saved=true;
-
- renderRecords();
-
- $("saveStatus").textContent="Rapport enregistré.";
+function retry() {
+  $("confirmation").classList.add("hidden");
+  $("micButton").classList.remove("hidden");
+  $("micButton").textContent = "🎙️";
+  $("status").textContent = "";
+  currentValue = null;
+  speak("أعد الإجابة من فضلك.");
 }
 
-function copyReport(){
+function confirmValue() {
+  if (currentValue === null) return;
 
- if(!finalReport)return;
+  answers[questions[currentStep].key] = currentValue;
+  currentStep++;
 
- if(navigator.clipboard&&window.isSecureContext){
+  if (currentStep < questions.length) {
+    showQuestion();
+  } else {
+    finishReport();
+  }
+}
 
-  navigator.clipboard.writeText(finalReport)
-  .then(()=>$("saveStatus").textContent="Rapport copié.");
+/* تحويل الأرقام المكتوبة والمنطوقة */
 
- }else{
+function normalizeArabic(text) {
+  return text
+    .toLowerCase()
+    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[ًٌٍَُِّْـ]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/٫/g, ".")
+    .replace(/٬/g, "")
+    .replace(/,/g, ".")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-  const area=document.createElement("textarea");
-  area.value=finalReport;
+function parseNumber(text) {
+  if (!text) return null;
+
+  const normalized = normalizeArabic(text);
+
+  // إذا أعاد المتصفح الرقم بالأرقام
+  const match = normalized.match(/\d+(?:\.\d+)?/);
+
+  if (match) return Number(match[0]);
+
+  return arabicWordsToNumber(normalized);
+}
+
+function arabicWordsToNumber(text) {
+
+  const units = {
+    "صفر":0,
+    "واحد":1,"واحدا":1,"واحده":1,"احد":1,
+    "اثنان":2,"اثنين":2,"اثنتين":2,"اثنتا":2,
+    "ثلاثه":3,"ثلاث":3,
+    "اربعه":4,"اربع":4,
+    "خمسه":5,"خمس":5,
+    "سته":6,"ست":6,
+    "سبعه":7,"سبع":7,
+    "ثمانيه":8,"ثمان":8,
+    "تسعه":9,"تسع":9,
+    "عشره":10,"عشر":10
+  };
+
+  const teens = {
+    "احد عشر":11,
+    "احد عشره":11,
+    "اثنا عشر":12,
+    "اثني عشر":12,
+    "ثلاثه عشر":13,
+    "اربعه عشر":14,
+    "خمسه عشر":15,
+    "سته عشر":16,
+    "سبعه عشر":17,
+    "ثمانيه عشر":18,
+    "تسعه عشر":19
+  };
+
+  const tens = {
+    "عشرون":20,"عشرين":20,
+    "ثلاثون":30,"ثلاثين":30,
+    "اربعون":40,"اربعين":40,
+    "خمسون":50,"خمسين":50,
+    "ستون":60,"ستين":60,
+    "سبعون":70,"سبعين":70,
+    "ثمانون":80,"ثمانين":80,
+    "تسعون":90,"تسعين":90
+  };
+
+  const hundreds = {
+    "مئه":100,"مائه":100,"ميه":100,
+    "مئتان":200,"مائتان":200,
+    "ميتين":200,"مئتين":200,
+    "ثلاثمئه":300,"ثلاثمائه":300,
+    "اربعمئه":400,"اربعمائه":400,
+    "خمسمئه":500,"خمسمائه":500,
+    "ستمئه":600,"ستمائه":600,
+    "سبعمئه":700,"سبعمائه":700,
+    "ثمانمئه":800,"ثمانمائه":800,
+    "تسعمئه":900,"تسعمائه":900
+  };
+
+  const ignored = [
+    "كيلو","كيلوغرام","كيلوجرام",
+    "متر","مربع","مساحه","كميه",
+    "البروت","البرُوت","الفيني","البقعه"
+  ];
+
+  // إزالة واو العطف فقط عندما تكون كلمة مستقلة
+  const tokens = text.split(" ").filter(Boolean);
+  const words = [];
+
+  for (let i=0;i<tokens.length;i++) {
+    if (tokens[i] !== "و") words.push(tokens[i]);
+  }
+
+  let total = 0;
+  let current = 0;
+  let found = false;
+  let i = 0;
+
+  while (i < words.length) {
+    let word = words[i];
+
+    if (ignored.includes(word)) {
+      i++;
+      continue;
+    }
+
+    // الأعداد من 11 إلى 19
+    if (i+1 < words.length) {
+      const pair = word + " " + words[i+1];
+
+      if (teens[pair] !== undefined) {
+        current += teens[pair];
+        found = true;
+        i += 2;
+        continue;
+      }
+    }
+
+    // تركيب مثل ثمانية وعشرين
+    if (
+      units[word] !== undefined &&
+      i+2 < words.length &&
+      tens[words[i+2]] !== undefined
+    ) {
+      current += units[word] + tens[words[i+2]];
+      found = true;
+      i += 3;
+      continue;
+    }
+
+    if (units[word] !== undefined) {
+      current += units[word];
+      found = true;
+      i++;
+      continue;
+    }
+
+    if (tens[word] !== undefined) {
+      current += tens[word];
+      found = true;
+      i++;
+      continue;
+    }
+
+    if (hundreds[word] !== undefined) {
+      current += hundreds[word];
+      found = true;
+      i++;
+      continue;
+    }
+
+    // الآلاف
+    if (
+      word === "الف" ||
+      word === "الاف" ||
+      word === "الفا" ||
+      word === "الافا"
+    ) {
+      total += (current || 1) * 1000;
+      current = 0;
+      found = true;
+      i++;
+      continue;
+    }
+
+    // الملايين
+    if (
+      word === "مليون" ||
+      word === "ملايين" ||
+      word === "مليونا"
+    ) {
+      total += (current || 1) * 1000000;
+      current = 0;
+      found = true;
+      i++;
+      continue;
+    }
+
+    // مليارات
+    if (
+      word === "مليار" ||
+      word === "مليارات"
+    ) {
+      total += (current || 1) * 1000000000;
+      current = 0;
+      found = true;
+      i++;
+      continue;
+    }
+
+    i++;
+  }
+
+  return found ? total + current : null;
+}
+
+function formatNumber(value) {
+  return Number(value).toLocaleString("fr-FR",{
+    maximumFractionDigits:2
+  });
+}
+
+function finishReport() {
+  const date = $("workDate").value;
+  const parcel = $("parcel").value.trim();
+
+  const brut = answers.brut;
+  const surface = answers.surface;
+
+  const rendementBrut = surface > 0 ? brut/surface : 0;
+
+  let report =
+`DATE : ${date}
+PARCELLE : ${parcel}
+TYPE : ${selectedType} (CEBOLLINO)
+SUPERFICIE : ${formatNumber(surface)} m²
+
+BRUT : ${formatNumber(brut)} kg
+RENDEMENT BRUT : ${formatNumber(rendementBrut)} kg/m²`;
+
+  if (selectedType === "FINI") {
+    const fini = answers.fini;
+    const rendementFini = surface > 0 ? fini/surface : 0;
+    const ecart = brut > 0 ? ((fini/brut)-1)*100 : 0;
+
+    report +=
+`
+
+FINI : ${formatNumber(fini)} kg
+RENDEMENT FINI : ${formatNumber(rendementFini)} kg/m²
+ECART : ${formatNumber(ecart)} %`;
+  }
+
+  currentReport = report;
+
+  $("questionSection").classList.add("hidden");
+  $("reportSection").classList.remove("hidden");
+  $("reportText").textContent = report;
+
+  saveReport({
+    date,
+    parcel,
+    type:selectedType,
+    report
+  });
+
+  speak("اكتمل التقرير بنجاح.");
+}
+
+function copyReport() {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(currentReport)
+      .then(() => alert("تم نسخ التقرير بنجاح."))
+      .catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  const area = document.createElement("textarea");
+  area.value = currentReport;
   document.body.appendChild(area);
   area.select();
-  document.execCommand("copy");
+
+  try {
+    document.execCommand("copy");
+    alert("تم نسخ التقرير.");
+  } catch(e) {
+    alert("تعذر النسخ.");
+  }
+
   area.remove();
-
-  $("saveStatus").textContent="Rapport copié.";
- }
 }
 
-function newReport(){
+function saveReport(record) {
+  const records = getRecords();
+  records.unshift(record);
 
- if(recognition){
-  try{recognition.abort();}catch(e){}
- }
+  localStorage.setItem(
+    "cebollino_reports",
+    JSON.stringify(records)
+  );
 
- if(window.speechSynthesis){
-  speechSynthesis.cancel();
- }
-
- recording=false;
-
- $("reportCard").classList.add("hidden");
- $("setup").classList.remove("hidden");
-
- $("parcel").value="";
- $("saveStatus").textContent="";
-
- current=0;
- currentValue=null;
- finalReport="";
- saved=false;
-
- $("progress").style.width="0%";
+  renderHistory();
 }
 
-function renderRecords(){
-
- const records=JSON.parse(
-  localStorage.getItem("cebollino_records")||"[]"
- );
-
- $("records").innerHTML="";
-
- if(!records.length){
-  $("records").textContent="Aucun rapport enregistré.";
-  return;
- }
-
- records.forEach(r=>{
-
-  const details=document.createElement("details");
-  details.className="record";
-
-  const summary=document.createElement("summary");
-
-  summary.textContent=
-  r.date+" — "+r.parcel+" — "+r.type;
-
-  const pre=document.createElement("pre");
-  pre.className="report";
-  pre.textContent=r.report;
-
-  details.append(summary,pre);
-  $("records").append(details);
- });
+function getRecords() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("cebollino_reports") || "[]"
+    );
+  } catch(e) {
+    return [];
+  }
 }
 
-$("workDate").value=
- new Date().toISOString().slice(0,10);
+function renderHistory() {
+  const records = getRecords();
+  const list = $("historyList");
 
-renderRecords();
+  list.innerHTML = "";
 
-</script>
-</body>
-</html>
+  if (!records.length) {
+    list.innerHTML =
+      '<p style="color:#89958e;font-size:13px">لا توجد تقارير سابقة.</p>';
+    return;
+  }
+
+  records.forEach((record,index) => {
+    const item = document.createElement("div");
+    item.className = "record";
+
+    const date = document.createElement("div");
+    date.className = "record-date";
+    date.textContent =
+      record.date + " · " + record.parcel + " · " + record.type;
+
+    const preview = document.createElement("div");
+    preview.className = "record-preview";
+    preview.textContent = record.report;
+
+    const actions = document.createElement("div");
+    actions.className = "record-actions";
+
+    const copy = document.createElement("button");
+    copy.textContent = "نسخ";
+    copy.onclick = () => {
+      currentReport = record.report;
+      copyReport();
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "حذف";
+    remove.onclick = () => deleteRecord(index);
+
+    actions.append(copy,remove);
+    item.append(date,preview,actions);
+    list.appendChild(item);
+  });
+}
+
+function deleteRecord(index) {
+  if (!confirm("هل تريد حذف هذا التقرير؟")) return;
+
+  const records = getRecords();
+  records.splice(index,1);
+
+  localStorage.setItem(
+    "cebollino_reports",
+    JSON.stringify(records)
+  );
+
+  renderHistory();
+}
+
+function newReport() {
+  $("reportSection").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+  $("historySection"
