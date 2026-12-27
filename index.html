@@ -17,7 +17,7 @@
   --red:#d94b4b;
 }
 
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -40,7 +40,7 @@ body {
 .logo {
   width:55px;
   height:55px;
-  margin: auto auto 10px;
+  margin:auto auto 10px;
   border-radius:17px;
   background:var(--green);
   color:white;
@@ -71,8 +71,8 @@ body {
   box-shadow:0 3px 12px rgba(0,0,0,.025);
 }
 
-.field {margin-bottom:16px}
-.field:last-child {margin-bottom:0}
+.field { margin-bottom:16px; }
+.field:last-child { margin-bottom:0; }
 
 label {
   display:block;
@@ -93,7 +93,7 @@ input {
   outline:none;
 }
 
-input:focus {border-color:var(--green)}
+input:focus { border-color:var(--green); }
 
 .type-buttons {
   display:grid;
@@ -129,7 +129,7 @@ input:focus {border-color:var(--green)}
   cursor:pointer;
 }
 
-.primary:active {background:var(--green-dark)}
+.primary:active { background:var(--green-dark); }
 
 .secondary {
   width:100%;
@@ -183,9 +183,9 @@ input:focus {border-color:var(--green)}
 }
 
 @keyframes pulse {
-  0% {box-shadow:0 0 0 0 rgba(217,75,75,.3)}
-  70% {box-shadow:0 0 0 15px rgba(217,75,75,0)}
-  100% {box-shadow:0 0 0 0 rgba(217,75,75,0)}
+  0% { box-shadow:0 0 0 0 rgba(217,75,75,.3); }
+  70% { box-shadow:0 0 0 15px rgba(217,75,75,0); }
+  100% { box-shadow:0 0 0 0 rgba(217,75,75,0); }
 }
 
 .hint {
@@ -235,7 +235,7 @@ input:focus {border-color:var(--green)}
   cursor:pointer;
 }
 
-.hidden {display:none!important}
+.hidden { display:none!important; }
 
 .report {
   direction:ltr;
@@ -302,6 +302,7 @@ input:focus {border-color:var(--green)}
 </head>
 
 <body>
+
 <div class="container">
 
 <header class="header">
@@ -325,60 +326,73 @@ input:focus {border-color:var(--green)}
   <div class="field">
     <label>نوع التقرير</label>
     <div class="type-buttons">
-      <button class="type-btn active" id="brutBtn"
-        onclick="selectType('BRUT')">BRUT</button>
-      <button class="type-btn" id="finiBtn"
-        onclick="selectType('FINI')">FINI</button>
+      <button type="button" class="type-btn active" id="brutBtn">BRUT</button>
+      <button type="button" class="type-btn" id="finiBtn">FINI</button>
     </div>
   </div>
 
-  <button class="primary" onclick="startReport()">بدء التسجيل</button>
+  <button type="button" class="primary" id="startBtn">بدء التسجيل</button>
+
 </section>
 
 <section class="card question-card hidden" id="questionSection">
+
   <div class="step" id="stepText"></div>
+
   <p class="question" id="questionText"></p>
 
-  <button class="mic" id="micButton" onclick="listen()">🎙️</button>
+  <button type="button" class="mic" id="micButton">🎙️</button>
+
   <p class="hint">اضغط على الميكروفون للإجابة بالصوت</p>
 
   <div class="status" id="status"></div>
 
   <div id="confirmation" class="hidden">
+
     <div class="result-number">
       <strong id="recognizedValue">0</strong>
       <span id="recognizedUnit"></span>
     </div>
 
     <div class="actions">
-      <button class="primary" onclick="confirmValue()">تأكيد</button>
-      <button class="secondary" onclick="retry()">إعادة المحاولة</button>
+      <button type="button" class="primary" id="confirmBtn">تأكيد</button>
+      <button type="button" class="secondary" id="retryBtn">إعادة المحاولة</button>
     </div>
+
   </div>
+
 </section>
 
 <section class="card hidden" id="reportSection">
+
   <h3 class="section-title">التقرير النهائي</h3>
+
   <div class="report" id="reportText"></div>
 
   <div style="display:grid;gap:9px;margin-top:15px">
-    <button class="primary" onclick="copyReport()">نسخ التقرير</button>
-    <button class="secondary" onclick="newReport()">تقرير جديد</button>
+    <button type="button" class="primary" id="copyBtn">نسخ التقرير</button>
+    <button type="button" class="secondary" id="newBtn">تقرير جديد</button>
   </div>
+
 </section>
 
 <section class="card" id="historySection">
+
   <h3 class="section-title">التقارير السابقة</h3>
   <div id="historyList"></div>
+
 </section>
 
 <div class="footer">CEBOLLINO · Gestion agricole</div>
+
 </div>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
 
-$("workDate").value = new Date().toISOString().slice(0,10);
+$("workDate").value = new Date().toLocaleDateString("en-CA");
 
 let selectedType = "BRUT";
 let questions = [];
@@ -389,17 +403,30 @@ let recognition = null;
 let listeningNow = false;
 let currentReport = "";
 
+/* ربط الأزرار */
+
+$("brutBtn").addEventListener("click", () => selectType("BRUT"));
+$("finiBtn").addEventListener("click", () => selectType("FINI"));
+$("startBtn").addEventListener("click", startReport);
+$("micButton").addEventListener("click", listen);
+$("confirmBtn").addEventListener("click", confirmValue);
+$("retryBtn").addEventListener("click", retry);
+$("copyBtn").addEventListener("click", copyReport);
+$("newBtn").addEventListener("click", newReport);
+
+/* اختيار نوع التقرير */
+
 function selectType(type) {
   selectedType = type;
-  $("brutBtn").classList.toggle("active",type==="BRUT");
-  $("finiBtn").classList.toggle("active",type==="FINI");
+
+  $("brutBtn").classList.toggle("active", type === "BRUT");
+  $("finiBtn").classList.toggle("active", type === "FINI");
 }
 
-function speak(text,callback) {
-  if (!window.speechSynthesis) {
-    $("status").textContent = "النطق الصوتي غير مدعوم.";
-    return;
-  }
+/* النطق بالعربية */
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
 
   const tashkeel = {
     "ما كمية البروت بالكيلوغرام؟":
@@ -427,20 +454,24 @@ function speak(text,callback) {
   speechSynthesis.cancel();
 
   const msg = new SpeechSynthesisUtterance(tashkeel[text] || text);
+
   msg.lang = "ar-SA";
-  msg.rate = 0.82;
+  msg.rate = 0.85;
   msg.pitch = 1;
   msg.volume = 1;
 
   const voices = speechSynthesis.getVoices();
-  const voice = voices.find(v => v.lang === "ar-SA") ||
-                voices.find(v => v.lang.startsWith("ar"));
+
+  const voice =
+    voices.find(v => v.lang === "ar-SA") ||
+    voices.find(v => v.lang.startsWith("ar"));
 
   if (voice) msg.voice = voice;
-  if (callback) msg.onend = callback;
 
   speechSynthesis.speak(msg);
 }
+
+/* بدء التقرير */
 
 function startReport() {
   const date = $("workDate").value;
@@ -455,7 +486,11 @@ function startReport() {
   currentStep = 0;
 
   questions = [
-    {key:"brut",text:"ما كمية البروت بالكيلوغرام؟",unit:"kg"}
+    {
+      key:"brut",
+      text:"ما كمية البروت بالكيلوغرام؟",
+      unit:"kg"
+    }
   ];
 
   if (selectedType === "FINI") {
@@ -480,11 +515,13 @@ function startReport() {
   showQuestion();
 }
 
+/* عرض السؤال */
+
 function showQuestion() {
   const q = questions[currentStep];
 
   $("stepText").textContent =
-    `السؤال ${currentStep+1} من ${questions.length}`;
+    `السؤال ${currentStep + 1} من ${questions.length}`;
 
   $("questionText").textContent = q.text;
   $("recognizedUnit").textContent = q.unit;
@@ -500,6 +537,8 @@ function showQuestion() {
   speak(q.text);
 }
 
+/* التسجيل الصوتي */
+
 function listen() {
   const SpeechRecognition =
     window.SpeechRecognition ||
@@ -507,103 +546,123 @@ function listen() {
 
   if (!SpeechRecognition) {
     $("status").textContent =
-      "التعرف الصوتي غير مدعوم. جرّب Chrome.";
+      "التعرف الصوتي غير مدعوم. استخدم Chrome.";
     return;
   }
 
   if (listeningNow) return;
 
-  recognition = new SpeechRecognition();
-  recognition.lang = "ar-SA";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 5;
+  try {
+    recognition = new SpeechRecognition();
 
-  listeningNow = true;
+    recognition.lang = "ar-SA";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 5;
 
-  $("micButton").classList.add("listening");
-  $("micButton").textContent = "●";
-  $("status").textContent = "أستمع الآن...";
+    listeningNow = true;
 
-  recognition.onresult = function(event) {
-    const alternatives = [];
+    $("micButton").classList.add("listening");
+    $("micButton").textContent = "●";
+    $("status").textContent = "أستمع الآن...";
 
-    for (let i=0;i<event.results[0].length;i++) {
-      alternatives.push(event.results[0][i].transcript);
-    }
+    recognition.onresult = function(event) {
+      const alternatives = [];
 
-    let value = null;
-
-    for (const phrase of alternatives) {
-      const parsed = parseNumber(phrase);
-
-      if (parsed !== null && Number.isFinite(parsed) && parsed >= 0) {
-        value = parsed;
-        break;
+      for (let i = 0; i < event.results[0].length; i++) {
+        alternatives.push(event.results[0][i].transcript);
       }
-    }
 
-    if (value === null) {
-      $("status").textContent = "لم أفهم الرقم، حاول مرة أخرى.";
-      speak("لم أفهم الرقم، حاول مرة أخرى.");
-      return;
-    }
+      let value = null;
 
-    currentValue = value;
+      for (const phrase of alternatives) {
+        const parsed = parseNumber(phrase);
 
-    $("recognizedValue").textContent = formatNumber(value);
-    $("micButton").classList.add("hidden");
-    $("confirmation").classList.remove("hidden");
-    $("status").textContent = "تأكد من الرقم قبل المتابعة.";
+        if (
+          parsed !== null &&
+          Number.isFinite(parsed) &&
+          parsed >= 0
+        ) {
+          value = parsed;
+          break;
+        }
+      }
 
-    speak("هل الرقم صحيح؟");
-  };
+      if (value === null) {
+        $("status").textContent =
+          "لم أفهم الرقم، حاول مرة أخرى.";
 
-  recognition.onerror = function(event) {
-    const messages = {
-      "not-allowed":"يرجى السماح باستخدام الميكروفون.",
-      "no-speech":"لم يتم التقاط أي صوت. حاول مرة أخرى.",
-      "network":"تعذر الاتصال بخدمة التعرف الصوتي.",
-      "audio-capture":"تعذر الوصول إلى الميكروفون."
+        speak("لم أفهم الرقم، حاول مرة أخرى.");
+        return;
+      }
+
+      currentValue = value;
+
+      $("recognizedValue").textContent = formatNumber(value);
+
+      $("micButton").classList.add("hidden");
+      $("confirmation").classList.remove("hidden");
+
+      $("status").textContent = "تأكد من الرقم قبل المتابعة.";
+
+      speak("هل الرقم صحيح؟");
     };
 
-    $("status").textContent =
-      messages[event.error] || "حدث خطأ، حاول مرة أخرى.";
+    recognition.onerror = function(event) {
+      const messages = {
+        "not-allowed":"يرجى السماح باستخدام الميكروفون.",
+        "no-speech":"لم يتم التقاط أي صوت. حاول مرة أخرى.",
+        "network":"تعذر الاتصال بخدمة التعرف الصوتي.",
+        "audio-capture":"تعذر الوصول إلى الميكروفون."
+      };
 
-    speak("أعد الإجابة من فضلك.");
-  };
+      $("status").textContent =
+        messages[event.error] || "حدث خطأ، حاول مرة أخرى.";
+    };
 
-  recognition.onend = function() {
-    listeningNow = false;
-    $("micButton").classList.remove("listening");
+    recognition.onend = function() {
+      listeningNow = false;
 
-    if ($("confirmation").classList.contains("hidden")) {
-      $("micButton").textContent = "🎙️";
-    }
-  };
+      $("micButton").classList.remove("listening");
 
-  try {
+      if ($("confirmation").classList.contains("hidden")) {
+        $("micButton").textContent = "🎙️";
+      }
+    };
+
     recognition.start();
-  } catch(e) {
+
+  } catch(error) {
     listeningNow = false;
-    $("status").textContent = "تعذر بدء التسجيل. حاول مرة أخرى.";
+
     $("micButton").classList.remove("listening");
     $("micButton").textContent = "🎙️";
+
+    $("status").textContent =
+      "تعذر بدء التسجيل. حاول مرة أخرى.";
   }
 }
 
+/* إعادة المحاولة */
+
 function retry() {
   $("confirmation").classList.add("hidden");
+
   $("micButton").classList.remove("hidden");
   $("micButton").textContent = "🎙️";
+
   $("status").textContent = "";
   currentValue = null;
+
   speak("أعد الإجابة من فضلك.");
 }
+
+/* تأكيد الرقم */
 
 function confirmValue() {
   if (currentValue === null) return;
 
   answers[questions[currentStep].key] = currentValue;
+
   currentStep++;
 
   if (currentStep < questions.length) {
@@ -613,7 +672,7 @@ function confirmValue() {
   }
 }
 
-/* تحويل الأرقام المكتوبة والمنطوقة */
+/* تحويل الأرقام العربية */
 
 function normalizeArabic(text) {
   return text
@@ -625,8 +684,7 @@ function normalizeArabic(text) {
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
     .replace(/٫/g, ".")
-    .replace(/٬/g, "")
-    .replace(/,/g, ".")
+    .replace(/[٬،]/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -636,7 +694,6 @@ function parseNumber(text) {
 
   const normalized = normalizeArabic(text);
 
-  // إذا أعاد المتصفح الرقم بالأرقام
   const match = normalized.match(/\d+(?:\.\d+)?/);
 
   if (match) return Number(match[0]);
@@ -648,16 +705,73 @@ function arabicWordsToNumber(text) {
 
   const units = {
     "صفر":0,
-    "واحد":1,"واحدا":1,"واحده":1,"احد":1,
-    "اثنان":2,"اثنين":2,"اثنتين":2,"اثنتا":2,
-    "ثلاثه":3,"ثلاث":3,
-    "اربعه":4,"اربع":4,
-    "خمسه":5,"خمس":5,
-    "سته":6,"ست":6,
-    "سبعه":7,"سبع":7,
-    "ثمانيه":8,"ثمان":8,
-    "تسعه":9,"تسع":9,
-    "عشره":10,"عشر":10
+    "واحد":1,
+    "واحدا":1,
+    "واحده":1,
+    "احد":1,
+    "اثنان":2,
+    "اثنين":2,
+    "اثنتين":2,
+    "اثنتا":2,
+    "ثلاثه":3,
+    "ثلاث":3,
+    "اربعه":4,
+    "اربع":4,
+    "خمسه":5,
+    "خمس":5,
+    "سته":6,
+    "ست":6,
+    "سبعه":7,
+    "سبع":7,
+    "ثمانيه":8,
+    "ثمان":8,
+    "تسعه":9,
+    "تسع":9,
+    "عشره":10,
+    "عشر":10
+  };
+
+  const tens = {
+    "عشرون":20,
+    "عشرين":20,
+    "ثلاثون":30,
+    "ثلاثين":30,
+    "اربعون":40,
+    "اربعين":40,
+    "خمسون":50,
+    "خمسين":50,
+    "ستون":60,
+    "ستين":60,
+    "سبعون":70,
+    "سبعين":70,
+    "ثمانون":80,
+    "ثمانين":80,
+    "تسعون":90,
+    "تسعين":90
+  };
+
+  const hundreds = {
+    "مئه":100,
+    "مائه":100,
+    "ميه":100,
+    "مئتان":200,
+    "مائتان":200,
+    "ميتين":200,
+    "مئتين":200,
+    "ثلاثمئه":300,
+    "ثلاثمائه":300,
+    "اربعمئه":400,
+    "اربعمائه":400,
+    "خمسمئه":500,
+    "خمسمائه":500,
+    "ستمئه":600,
+    "ستمائه":600,
+    "سبعمئه":700,
+    "سبعمائه":700,
+    "ثمانمئه":800,
+    "ثمانمائه":800,
+    "تسعمئه":900,
+    "تسعمائه":900
   };
 
   const teens = {
@@ -674,43 +788,47 @@ function arabicWordsToNumber(text) {
     "تسعه عشر":19
   };
 
-  const tens = {
-    "عشرون":20,"عشرين":20,
-    "ثلاثون":30,"ثلاثين":30,
-    "اربعون":40,"اربعين":40,
-    "خمسون":50,"خمسين":50,
-    "ستون":60,"ستين":60,
-    "سبعون":70,"سبعين":70,
-    "ثمانون":80,"ثمانين":80,
-    "تسعون":90,"تسعين":90
-  };
+  const ignored = new Set([
+    "كيلو",
+    "كيلوغرام",
+    "كيلوجرام",
+    "متر",
+    "مربع",
+    "مساحه",
+    "كميه",
+    "البروت",
+    "الفيني",
+    "البقعه",
+    "من",
+    "فضلك",
+    "تقريبا"
+  ]);
 
-  const hundreds = {
-    "مئه":100,"مائه":100,"ميه":100,
-    "مئتان":200,"مائتان":200,
-    "ميتين":200,"مئتين":200,
-    "ثلاثمئه":300,"ثلاثمائه":300,
-    "اربعمئه":400,"اربعمائه":400,
-    "خمسمئه":500,"خمسمائه":500,
-    "ستمئه":600,"ستمائه":600,
-    "سبعمئه":700,"سبعمائه":700,
-    "ثمانمئه":800,"ثمانمائه":800,
-    "تسعمئه":900,"تسعمائه":900
-  };
+  let words = text.split(" ").filter(Boolean);
 
-  const ignored = [
-    "كيلو","كيلوغرام","كيلوجرام",
-    "متر","مربع","مساحه","كميه",
-    "البروت","البرُوت","الفيني","البقعه"
-  ];
+  words = words.filter(w => !ignored.has(w));
 
-  // إزالة واو العطف فقط عندما تكون كلمة مستقلة
-  const tokens = text.split(" ").filter(Boolean);
-  const words = [];
+  const expanded = [];
 
-  for (let i=0;i<tokens.length;i++) {
-    if (tokens[i] !== "و") words.push(tokens[i]);
+  for (const word of words) {
+    if (word.startsWith("و") && word.length > 2) {
+      const rest = word.slice(1);
+
+      if (
+        units[rest] !== undefined ||
+        tens[rest] !== undefined ||
+        hundreds[rest] !== undefined ||
+        ["الف","الاف","الفا","الافا","مليون","ملايين"].includes(rest)
+      ) {
+        expanded.push(rest);
+        continue;
+      }
+    }
+
+    expanded.push(word);
   }
+
+  words = expanded;
 
   let total = 0;
   let current = 0;
@@ -718,16 +836,12 @@ function arabicWordsToNumber(text) {
   let i = 0;
 
   while (i < words.length) {
-    let word = words[i];
+    const word = words[i];
 
-    if (ignored.includes(word)) {
-      i++;
-      continue;
-    }
+    /* الأعداد من 11 إلى 19 */
 
-    // الأعداد من 11 إلى 19
-    if (i+1 < words.length) {
-      const pair = word + " " + words[i+1];
+    if (i + 1 < words.length) {
+      const pair = word + " " + words[i + 1];
 
       if (teens[pair] !== undefined) {
         current += teens[pair];
@@ -737,16 +851,28 @@ function arabicWordsToNumber(text) {
       }
     }
 
-    // تركيب مثل ثمانية وعشرين
-    if (
-      units[word] !== undefined &&
-      i+2 < words.length &&
-      tens[words[i+2]] !== undefined
-    ) {
-      current += units[word] + tens[words[i+2]];
-      found = true;
-      i += 3;
-      continue;
+    /* مثال: ثمانية وعشرون */
+
+    if (units[word] !== undefined && i + 1 < words.length) {
+      let next = words[i + 1];
+
+      if (next === "و" && i + 2 < words.length) {
+        next = words[i + 2];
+
+        if (tens[next] !== undefined) {
+          current += units[word] + tens[next];
+          found = true;
+          i += 3;
+          continue;
+        }
+      }
+
+      if (tens[next] !== undefined) {
+        current += units[word] + tens[next];
+        found = true;
+        i += 2;
+        continue;
+      }
     }
 
     if (units[word] !== undefined) {
@@ -770,12 +896,10 @@ function arabicWordsToNumber(text) {
       continue;
     }
 
-    // الآلاف
+    /* الآلاف */
+
     if (
-      word === "الف" ||
-      word === "الاف" ||
-      word === "الفا" ||
-      word === "الافا"
+      ["الف","الاف","الفا","الافا"].includes(word)
     ) {
       total += (current || 1) * 1000;
       current = 0;
@@ -784,11 +908,10 @@ function arabicWordsToNumber(text) {
       continue;
     }
 
-    // الملايين
+    /* الملايين */
+
     if (
-      word === "مليون" ||
-      word === "ملايين" ||
-      word === "مليونا"
+      ["مليون","ملايين","مليونا"].includes(word)
     ) {
       total += (current || 1) * 1000000;
       current = 0;
@@ -797,10 +920,10 @@ function arabicWordsToNumber(text) {
       continue;
     }
 
-    // مليارات
+    /* المليارات */
+
     if (
-      word === "مليار" ||
-      word === "مليارات"
+      ["مليار","مليارات"].includes(word)
     ) {
       total += (current || 1) * 1000000000;
       current = 0;
@@ -815,20 +938,25 @@ function arabicWordsToNumber(text) {
   return found ? total + current : null;
 }
 
+/* تنسيق الأرقام */
+
 function formatNumber(value) {
-  return Number(value).toLocaleString("fr-FR",{
+  return Number(value).toLocaleString("fr-FR", {
     maximumFractionDigits:2
   });
 }
 
+/* إنشاء التقرير النهائي */
+
 function finishReport() {
+
   const date = $("workDate").value;
   const parcel = $("parcel").value.trim();
 
   const brut = answers.brut;
   const surface = answers.surface;
 
-  const rendementBrut = surface > 0 ? brut/surface : 0;
+  const rendementBrut = surface > 0 ? brut / surface : 0;
 
   let report =
 `DATE : ${date}
@@ -840,9 +968,14 @@ BRUT : ${formatNumber(brut)} kg
 RENDEMENT BRUT : ${formatNumber(rendementBrut)} kg/m²`;
 
   if (selectedType === "FINI") {
+
     const fini = answers.fini;
-    const rendementFini = surface > 0 ? fini/surface : 0;
-    const ecart = brut > 0 ? ((fini/brut)-1)*100 : 0;
+
+    const rendementFini =
+      surface > 0 ? fini / surface : 0;
+
+    const ecart =
+      brut > 0 ? ((fini / brut) - 1) * 100 : 0;
 
     report +=
 `
@@ -859,29 +992,38 @@ ECART : ${formatNumber(ecart)} %`;
   $("reportText").textContent = report;
 
   saveReport({
-    date,
-    parcel,
+    date:date,
+    parcel:parcel,
     type:selectedType,
-    report
+    report:report
   });
 
   speak("اكتمل التقرير بنجاح.");
 }
 
+/* نسخ التقرير */
+
 function copyReport() {
+
   if (navigator.clipboard && window.isSecureContext) {
+
     navigator.clipboard.writeText(currentReport)
       .then(() => alert("تم نسخ التقرير بنجاح."))
       .catch(() => fallbackCopy());
+
   } else {
     fallbackCopy();
   }
 }
 
 function fallbackCopy() {
+
   const area = document.createElement("textarea");
+
   area.value = currentReport;
+
   document.body.appendChild(area);
+
   area.select();
 
   try {
@@ -894,19 +1036,28 @@ function fallbackCopy() {
   area.remove();
 }
 
+/* حفظ التقارير */
+
 function saveReport(record) {
+
   const records = getRecords();
+
   records.unshift(record);
 
-  localStorage.setItem(
-    "cebollino_reports",
-    JSON.stringify(records)
-  );
+  try {
+    localStorage.setItem(
+      "cebollino_reports",
+      JSON.stringify(records)
+    );
+  } catch(e) {
+    alert("تعذر حفظ التقرير على هذا الجهاز.");
+  }
 
   renderHistory();
 }
 
 function getRecords() {
+
   try {
     return JSON.parse(
       localStorage.getItem("cebollino_reports") || "[]"
@@ -916,24 +1067,31 @@ function getRecords() {
   }
 }
 
+/* عرض التقارير السابقة */
+
 function renderHistory() {
+
   const records = getRecords();
   const list = $("historyList");
 
   list.innerHTML = "";
 
   if (!records.length) {
+
     list.innerHTML =
       '<p style="color:#89958e;font-size:13px">لا توجد تقارير سابقة.</p>';
+
     return;
   }
 
-  records.forEach((record,index) => {
+  records.forEach((record, index) => {
+
     const item = document.createElement("div");
     item.className = "record";
 
     const date = document.createElement("div");
     date.className = "record-date";
+
     date.textContent =
       record.date + " · " + record.parcel + " · " + record.type;
 
@@ -945,27 +1103,39 @@ function renderHistory() {
     actions.className = "record-actions";
 
     const copy = document.createElement("button");
+    copy.type = "button";
     copy.textContent = "نسخ";
-    copy.onclick = () => {
+
+    copy.addEventListener("click", () => {
       currentReport = record.report;
       copyReport();
-    };
+    });
 
     const remove = document.createElement("button");
+    remove.type = "button";
     remove.textContent = "حذف";
-    remove.onclick = () => deleteRecord(index);
 
-    actions.append(copy,remove);
-    item.append(date,preview,actions);
+    remove.addEventListener("click", () => {
+      deleteRecord(index);
+    });
+
+    actions.append(copy, remove);
+
+    item.append(date, preview, actions);
+
     list.appendChild(item);
   });
 }
 
+/* حذف تقرير */
+
 function deleteRecord(index) {
+
   if (!confirm("هل تريد حذف هذا التقرير؟")) return;
 
   const records = getRecords();
-  records.splice(index,1);
+
+  records.splice(index, 1);
 
   localStorage.setItem(
     "cebollino_reports",
@@ -975,7 +1145,39 @@ function deleteRecord(index) {
   renderHistory();
 }
 
+/* تقرير جديد */
+
 function newReport() {
+
+  if (recognition && listeningNow) {
+    try {
+      recognition.stop();
+    } catch(e) {}
+  }
+
+  listeningNow = false;
+  currentValue = null;
+  answers = {};
+
   $("reportSection").classList.add("hidden");
+  $("questionSection").classList.add("hidden");
+
   $("setup").classList.remove("hidden");
-  $("historySection"
+  $("historySection").classList.remove("hidden");
+
+  $("parcel").value = "";
+
+  $("workDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+  selectType("BRUT");
+}
+
+/* تحميل السجل عند فتح التطبيق */
+
+renderHistory();
+
+</script>
+
+</body>
+</html>
