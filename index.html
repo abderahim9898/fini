@@ -4,145 +4,414 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CEBOLLINO</title>
+<title>CEBOLLINO | Production</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
+ margin:0;
+ padding:18px;
+ background:#f4f7f5;
+ color:#203c32;
  font-family:Arial,Tahoma,sans-serif;
- background:#f2f6f4;
- margin:0;padding:15px;color:#183b30
 }
-.container{max-width:600px;margin:auto}
+
+.container{
+ max-width:480px;
+ margin:auto;
+}
+
 header{
- background:#176b55;color:white;padding:22px;
- border-radius:15px;margin-bottom:15px
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 2px 22px;
 }
-header h2{margin:0 0 8px}
+
+.logo{
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:1px;
+ color:#176b55;
+}
+
+.subtitle{
+ font-size:12px;
+ color:#84948c;
+ margin-top:5px;
+}
+
 .card{
- background:white;padding:18px;border-radius:14px;
- margin-bottom:15px;box-shadow:0 2px 8px #0000000a
+ background:white;
+ border:1px solid #e9efeb;
+ border-radius:15px;
+ padding:19px;
+ margin-bottom:14px;
 }
-h3{margin-top:0}
-button{
- border:0;padding:13px;border-radius:9px;
- background:#176b55;color:white;font-size:16px;
- font-weight:bold;cursor:pointer
+
+.section-title{
+ font-size:14px;
+ font-weight:bold;
+ margin:0 0 17px;
 }
-button.secondary{background:#e5eee9;color:#176b55}
-button.selected{background:#0b4939;outline:3px solid #b4d9c8}
-.types{display:flex;gap:10px}
-.types button{flex:1}
+
+label{
+ display:block;
+ font-size:12px;
+ color:#74847b;
+ margin-bottom:7px;
+}
+
 input{
- width:100%;padding:13px;border:1px solid #ccd8d1;
- border-radius:9px;font-size:16px;margin-top:7px
+ width:100%;
+ height:47px;
+ padding:10px 13px;
+ border:1px solid #e1e9e4;
+ border-radius:9px;
+ background:#fbfcfb;
+ font-size:15px;
+ color:#203c32;
+ outline:none;
 }
-label{display:block;margin-top:14px;font-weight:bold}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.actions button{flex:1}
+
+input:focus{
+ border-color:#176b55;
+}
+
+.field{
+ margin-bottom:15px;
+}
+
+.types{
+ display:flex;
+ gap:9px;
+}
+
+button{
+ border:0;
+ border-radius:9px;
+ padding:13px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.types button{
+ flex:1;
+ background:#f1f5f2;
+ color:#65776d;
+ border:1px solid #e7eee9;
+}
+
+.types button.active{
+ background:#176b55;
+ color:white;
+ border-color:#176b55;
+}
+
+.primary{
+ width:100%;
+ background:#176b55;
+ color:white;
+}
+
+.secondary{
+ background:#edf3ef;
+ color:#176b55;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.main-button{
+ margin-top:5px;
+ height:49px;
+ font-size:15px;
+}
+
+.hidden{display:none!important}
+
+.progress{
+ height:5px;
+ background:#edf1ee;
+ border-radius:10px;
+ overflow:hidden;
+ margin-bottom:20px;
+}
+
+.progress-bar{
+ height:100%;
+ width:0%;
+ background:#176b55;
+ transition:.3s;
+}
+
+.step-info{
+ font-size:12px;
+ color:#91a097;
+ margin-bottom:13px;
+}
+
 .question{
- background:#edf6f1;padding:15px;border-radius:10px;
- line-height:1.8;font-weight:bold
+ text-align:center;
+ font-size:19px;
+ font-weight:bold;
+ line-height:1.8;
+ min-height:65px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
 }
+
+.mic{
+ width:68px;
+ height:68px;
+ margin:20px auto;
+ border-radius:50%;
+ background:#e9f4ee;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:27px;
+ color:#176b55;
+}
+
+.listening{
+ animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 #176b5540}
+ 70%{box-shadow:0 0 0 15px #176b5500}
+ 100%{box-shadow:0 0 0 0 #176b5500}
+}
+
+.status{
+ text-align:center;
+ color:#829188;
+ font-size:12px;
+ min-height:20px;
+}
+
+.result{
+ text-align:center;
+ padding:18px 10px;
+ background:#f4f8f5;
+ border-radius:12px;
+ margin:17px 0;
+}
+
+.result-label{
+ font-size:12px;
+ color:#819188;
+}
+
+.result-number{
+ font-size:34px;
+ font-weight:bold;
+ color:#176b55;
+ margin:9px 0;
+ direction:ltr;
+}
+
+.result-unit{
+ font-size:13px;
+ color:#829188;
+}
+
+.confirm-actions{
+ display:flex;
+ gap:9px;
+ margin-top:15px;
+}
+
+.confirm-actions button{
+ flex:1;
+}
+
 .report{
- direction:ltr;text-align:left;white-space:pre-wrap;
- background:#f6f8f7;padding:15px;border-radius:10px;
- line-height:1.9;font-size:15px
+ direction:ltr;
+ text-align:left;
+ white-space:pre-wrap;
+ background:#f5f8f6;
+ padding:15px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:2;
+ color:#344b40;
 }
-.status{font-size:13px;color:#60756a;margin-top:10px}
-.hidden{display:none}
-details{padding:10px;border-bottom:1px solid #ddd}
+
+.record{
+ border-bottom:1px solid #edf1ee;
+ padding:12px 0;
+}
+
+.record:last-child{border:0}
+
+.record summary{
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.small{
+ font-size:11px;
+ color:#91a097;
+}
+
+.footer{
+ text-align:center;
+ font-size:11px;
+ color:#a1aea6;
+ padding:10px;
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
+<header>
+ <div>
+  <div class="logo">CEBOLLINO</div>
+  <div class="subtitle">GESTION DE PRODUCTION</div>
+ </div>
+ <div style="font-size:25px">🌱</div>
+</header>
 
+<!-- بيانات التقرير -->
+<div class="card" id="setup">
 
+ <div class="section-title">Nouveau rapport</div>
+
+ <div class="field">
+  <label>DATE DE TRAVAIL</label>
+  <input type="date" id="workDate">
+ </div>
+
+ <div class="field">
+  <label>NOM DE LA PARCELLE</label>
+  <input type="text" id="parcel" placeholder="Nom de la parcelle">
+ </div>
+
+ <div class="field">
+  <label>TYPE DE PRODUCTION</label>
+  <div class="types">
+   <button id="brutBtn" class="active"
+    onclick="setType('BRUT')">BRUT</button>
+   <button id="finiBtn"
+    onclick="setType('FINI')">FINI</button>
+  </div>
+ </div>
+
+ <button class="primary main-button" onclick="start()">
+  Commencer
+ </button>
+
+</div>
+
+<!-- التسجيل الصوتي -->
+<div class="card hidden" id="voiceCard">
+
+ <div class="progress">
+  <div class="progress-bar" id="progress"></div>
+ </div>
+
+ <div class="step-info" id="stepInfo"></div>
+
+ <div class="question" id="question"></div>
+
+ <div class="mic" id="mic">🎙️</div>
+
+ <div class="status" id="status">
+  Préparation...
+ </div>
+
+ <div id="confirmArea" class="hidden">
+
+  <div class="result">
+   <div class="result-label">RÉPONSE REÇUE</div>
+   <div class="result-number" id="number"></div>
+   <div class="result-unit" id="unit"></div>
+  </div>
+
+  <div class="confirm-actions">
+   <button class="primary" onclick="confirmValue()">
+    ✓ Confirmer
+   </button>
+
+   <button class="secondary" onclick="retry()">
+    ↻ Réessayer
+   </button>
+  </div>
+
+ </div>
+
+ <button class="secondary"
+  style="width:100%;margin-top:12px"
+  onclick="repeatQuestion()">
+  🔊 Répéter la question
+ </button>
+
+</div>
+
+<!-- التقرير النهائي -->
+<div class="card hidden" id="reportCard">
+
+ <div class="section-title">Rapport terminé</div>
+
+ <div class="report" id="report"></div>
+
+ <button class="primary"
+  style="width:100%;margin-top:15px"
+  onclick="saveReport()">
+  Enregistrer le rapport
+ </button>
+
+ <button class="secondary"
+  style="width:100%;margin-top:9px"
+  onclick="copyReport()">
+  Copier le rapport
+ </button>
+
+ <button class="secondary"
+  style="width:100%;margin-top:9px"
+  onclick="newReport()">
+  Nouveau rapport
+ </button>
+
+ <div class="status" id="saveStatus"></div>
+
+</div>
+
+<!-- السجلات -->
 <div class="card">
-
-
-<div class="types">
-<button id="btnBrut" onclick="setType('BRUT')">BRUT</button>
-<button id="btnFini" class="secondary" onclick="setType('FINI')">FINI</button>
+ <div class="section-title">Historique</div>
+ <div id="records" class="small">
+  Aucun rapport enregistré.
+ </div>
 </div>
 
-<label> date</label>
-<input type="date" id="workDate">
-
-<label>parcelle </label>
-<input type="text" id="parcel" placeholder="مثلاً 40">
-</div>
-
-<div class="card">
-<h3>2. الأسئلة الصوتية</h3>
-
-<div id="question" class="question">
-اختر نوع التقرير ثم اضغط على بدء التسجيل.
-</div>
-
-<div class="actions">
-<button onclick="startQuestions()">بدء الأسئلة</button>
-<button class="secondary" onclick="repeatQuestion()">إعادة السؤال</button>
-</div>
-
-<div id="status" class="status"></div>
-
-<div id="answerArea" class="hidden">
-<label id="answerLabel">الإجابة</label>
-<input id="answerInput" type="text" inputmode="decimal"
-placeholder="أدخل الرقم">
-
-<div class="actions">
-<button onclick="submitManual()">تأكيد الإجابة</button>
-<button class="secondary" onclick="listenAnswer()">🎙️ تحدث</button>
-</div>
-</div>
-
-<div id="confirmArea" class="hidden">
-<p id="confirmText"></p>
-
-<div class="actions">
-<button onclick="confirmAnswer(true)">نعم، صحيح</button>
-<button class="secondary" onclick="confirmAnswer(false)">لا، أعد السؤال</button>
-</div>
-
-<div class="actions">
-<button class="secondary" onclick="listenConfirmation()">تأكيد صوتي</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h3>3. التقرير النهائي</h3>
-
-<div id="report" class="report">
-سيظهر التقرير بعد إكمال الأسئلة.
-</div>
-
-<div class="actions">
-<button onclick="copyReport()">نسخ التقرير</button>
-<button class="secondary" onclick="saveRecord()">حفظ التقرير</button>
-<button class="secondary" onclick="newEntry()">تسجيل جديد</button>
-</div>
-
-<div id="saveStatus" class="status"></div>
-</div>
-
-<div class="card">
-<h3>السجلات السابقة</h3>
-<div id="records">لا توجد سجلات محفوظة.</div>
+<div class="footer">
+ CEBOLLINO PRODUCTION MANAGEMENT
 </div>
 
 </div>
 
 <script>
-let reportType="BRUT";
-let step=0;
-let pendingKey=null;
-let pendingValue=null;
+
+let type="BRUT";
+let steps=[];
+let current=0;
+let currentValue=null;
 let recognition=null;
+let finalReport="";
+let saved=false;
 
 const answers={};
 
@@ -150,449 +419,488 @@ const fields={
  BRUT:[
   {
    key:"brut",
-   label:"كمية البروت",
-   question:"ما كمية البروت بالكيلوغرام؟"
+   question:"ما كمية البروت بالكيلوغرام؟",
+   unit:"KG"
   },
   {
    key:"surface",
-   label:"المساحة",
-   question:"ما مساحة هذه البقعة بالمتر المربع؟"
+   question:"ما مساحة البقعة بالمتر المربع؟",
+   unit:"M²"
   }
  ],
  FINI:[
   {
    key:"brut",
-   label:"كمية البروت",
-   question:"ما كمية البروت بالكيلوغرام؟"
+   question:"ما كمية البروت بالكيلوغرام؟",
+   unit:"KG"
   },
   {
    key:"fini",
-   label:"كمية الفيني",
-   question:"ما كمية الفيني بالكيلوغرام؟"
+   question:"ما كمية الفيني بالكيلوغرام؟",
+   unit:"KG"
   },
   {
    key:"surface",
-   label:"المساحة",
-   question:"ما مساحة هذه البقعة بالمتر المربع؟"
+   question:"ما مساحة البقعة بالمتر المربع؟",
+   unit:"M²"
   }
  ]
 };
 
-let steps=[];
-
 const $=id=>document.getElementById(id);
 
-function setType(type){
- reportType=type;
+function setType(t){
+ type=t;
 
- $("btnBrut").classList.toggle("selected",type==="BRUT");
- $("btnFini").classList.toggle("selected",type==="FINI");
-
- $("question").textContent=
- type==="BRUT"
- ?"تم اختيار تقرير البروت. أدخل رقم البقعة والتاريخ ثم ابدأ."
- :"تم اختيار تقرير الفيني. أدخل رقم البقعة والتاريخ ثم ابدأ.";
+ $("brutBtn").classList.toggle("active",t==="BRUT");
+ $("finiBtn").classList.toggle("active",t==="FINI");
 }
 
-function speak(text){
- if(!("speechSynthesis" in window)){
-  setStatus("النطق الصوتي غير مدعوم في هذا المتصفح.");
+function speak(text,callback){
+
+ if(!window.speechSynthesis){
+  $("status").textContent="النطق الصوتي غير مدعوم.";
   return;
  }
 
  speechSynthesis.cancel();
 
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="ar-SA";
- utterance.rate=0.85;
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang="ar-SA";
+ msg.rate=.85;
 
  const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.startsWith("ar"));
 
- const voice=
- voices.find(v=>v.lang==="ar-SA") ||
- voices.find(v=>v.lang.startsWith("ar"));
+ if(voice)msg.voice=voice;
 
- if(voice){
-  utterance.voice=voice;
- }
+ if(callback)msg.onend=callback;
 
- speechSynthesis.speak(utterance);
+ speechSynthesis.speak(msg);
 }
 
-function setStatus(text){
- $("status").textContent=text;
-}
+function start(){
 
-function startQuestions(){
+ const date=$("workDate").value;
+ const parcel=$("parcel").value.trim();
 
- if(!$("workDate").value){
-  alert("يرجى اختيار تاريخ العمل.");
+ if(!date){
+  alert("اختر تاريخ العمل.");
   return;
  }
 
- if(!$("parcel").value.trim()){
-  alert("يرجى إدخال رقم البقعة.");
+ if(!parcel){
+  alert("أدخل اسم البقعة.");
   return;
  }
-
- steps=fields[reportType];
 
  Object.keys(answers).forEach(k=>delete answers[k]);
 
- step=0;
- pendingKey=null;
- pendingValue=null;
+ steps=fields[type];
+ current=0;
+ saved=false;
 
- askStep();
+ $("setup").classList.add("hidden");
+ $("reportCard").classList.add("hidden");
+ $("voiceCard").classList.remove("hidden");
+
+ ask();
 }
 
-function askStep(){
+function ask(){
 
- if(step>=steps.length){
-  finishReport();
+ if(current>=steps.length){
+  finish();
   return;
  }
 
- const current=steps[step];
+ const item=steps[current];
 
- $("question").textContent=current.question;
- $("answerLabel").textContent=current.label;
- $("answerInput").value="";
+ $("stepInfo").textContent=
+ "QUESTION "+(current+1)+" / "+steps.length;
 
- $("answerArea").classList.remove("hidden");
+ $("progress").style.width=
+ (current/steps.length*100)+"%";
+
+ $("question").textContent=item.question;
+
  $("confirmArea").classList.add("hidden");
+ $("mic").classList.remove("listening");
+ $("mic").textContent="🎙️";
 
- setStatus("يرجى الإجابة عن السؤال.");
+ $("status").textContent="استمع إلى السؤال...";
 
- speak(current.question);
+ speak(item.question,()=>{
+  setTimeout(listen,500);
+ });
 }
 
-function repeatQuestion(){
- if(step<steps.length){
-  speak(steps[step].question);
- }
-}
+function listen(){
 
-function getRecognition(){
-
- const SR=window.SpeechRecognition ||
+ const SR=window.SpeechRecognition||
  window.webkitSpeechRecognition;
 
  if(!SR){
-  setStatus("التعرف الصوتي غير مدعوم. أدخل الرقم يدوياً.");
-  return null;
+  $("status").textContent=
+  "التعرف الصوتي غير مدعوم في هذا المتصفح.";
+  return;
  }
 
- const r=new SR();
+ recognition=new SR();
 
- r.lang="ar-SA";
- r.continuous=false;
- r.interimResults=false;
+ recognition.lang="ar-SA";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.maxAlternatives=3;
 
- r.onerror=e=>{
-  setStatus("تعذر استخدام الميكروفون: "+e.error+
-  ". تحقق من صلاحيات الميكروفون.");
- };
-
- return r;
-}
-
-function listenAnswer(){
-
- recognition=getRecognition();
-
- if(!recognition)return;
-
- setStatus("أستمع إليك الآن...");
+ $("status").textContent="تحدث الآن...";
+ $("mic").classList.add("listening");
 
  recognition.onresult=e=>{
 
   const transcript=e.results[0][0].transcript;
-  const number=parseNumber(transcript);
+  const value=parseNumber(transcript);
 
-  if(number===null){
-   speak("عذراً، لم أفهم الرقم. أعد الإجابة من فضلك.");
-   setStatus("لم يتم فهم الرقم.");
+  $("mic").classList.remove("listening");
+
+  if(value===null||value<0){
+   $("status").textContent="لم أفهم الرقم، حاول مجدداً.";
+   speak("لم أفهم الرقم. حاول مرة أخرى.");
    return;
   }
 
-  showConfirmation(number);
+  showValue(value);
  };
+
+ recognition.onerror=e=>{
+
+  $("mic").classList.remove("listening");
+
+  if(e.error==="not-allowed"||
+     e.error==="service-not-allowed"){
+
+   $("status").textContent=
+   "يجب السماح باستخدام الميكروفون.";
+  }
+  else{
+   $("status").textContent=
+   "لم يتم التقاط الصوت. حاول مجدداً.";
+  }
+ };
+
+ recognition.onend=()=>{};
 
  try{
   recognition.start();
  }catch(e){
-  setStatus("تعذر تشغيل الميكروفون.");
+  $("status").textContent="تعذر تشغيل الميكروفون.";
+ }
+}
+
+function showValue(value){
+
+ currentValue=value;
+
+ $("confirmArea").classList.remove("hidden");
+
+ $("number").textContent=
+ value.toLocaleString("fr-FR");
+
+ $("unit").textContent=steps[current].unit;
+
+ $("status").textContent="هل الرقم صحيح؟";
+
+ speak("هل الرقم "+value+" صحيح؟");
+}
+
+function confirmValue(){
+
+ if(currentValue===null)return;
+
+ answers[steps[current].key]=currentValue;
+
+ currentValue=null;
+ current++;
+
+ ask();
+}
+
+function retry(){
+
+ currentValue=null;
+
+ $("confirmArea").classList.add("hidden");
+
+ $("status").textContent="أعد الإجابة من فضلك.";
+
+ speak("أعد الإجابة من فضلك.",()=>{
+  setTimeout(listen,400);
+ });
+}
+
+function repeatQuestion(){
+
+ if(current<steps.length){
+  speak(steps[current].question);
  }
 }
 
 function parseNumber(value){
 
- const normalized=value
- .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
- .replace(/[٬،]/g,"")
- .replace(/٫/g,".");
+ let s=value.toLowerCase();
 
- const match=normalized.match(/-?\d+(?:\.\d+)?/);
+ s=s.replace(/[٠-٩]/g,d=>
+ "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+ s=s.replace(/[٬،]/g,"");
+ s=s.replace(/٫/g,".");
+ s=s.replace(/,/g,".");
+
+ let match=s.match(/-?\d+(?:\.\d+)?/);
 
  if(match){
   const n=Number(match[0]);
   return Number.isFinite(n)?n:null;
  }
 
- return null;
+ return arabicWordsToNumber(s);
 }
 
-function submitManual(){
+function arabicWordsToNumber(text){
 
- const number=parseNumber($("answerInput").value.trim());
-
- if(number===null || number<0){
-  alert("أدخل رقماً صحيحاً.");
-  return;
- }
-
- showConfirmation(number);
-}
-
-function showConfirmation(number){
-
- pendingKey=steps[step].key;
- pendingValue=number;
-
- $("answerArea").classList.add("hidden");
- $("confirmArea").classList.remove("hidden");
-
- const text="هل قلت "+number+"؟";
-
- $("confirmText").textContent=text;
-
- speak(text+" إذا كان صحيحاً فقل نعم، وإذا كان غير صحيح فقل لا.");
-}
-
-function confirmAnswer(correct){
-
- if(!pendingKey)return;
-
- if(correct){
-
-  answers[pendingKey]=pendingValue;
-
-  pendingKey=null;
-  pendingValue=null;
-
-  step++;
-
-  askStep();
-
- }else{
-
-  pendingKey=null;
-  pendingValue=null;
-
-  askStep();
- }
-}
-
-function listenConfirmation(){
-
- recognition=getRecognition();
-
- if(!recognition)return;
-
- setStatus("قل نعم أو لا.");
-
- recognition.onresult=e=>{
-
-  const text=e.results[0][0].transcript;
-
-  if(/لا|خطأ|غير صحيح/.test(text)){
-   confirmAnswer(false);
-  }
-  else if(/نعم|صحيح|أجل/.test(text)){
-   confirmAnswer(true);
-  }
-  else{
-   speak("يرجى قول نعم أو لا.");
-  }
+ const words={
+  "صفر":0,"واحد":1,"واحدة":1,"واحده":1,
+  "اثنان":2,"اثنين":2,"ثنين":2,"جوج":2,
+  "ثلاثة":3,"ثلاث":3,"ثلاثه":3,
+  "أربعة":4,"اربعة":4,"أربع":4,"ربعة":4,
+  "خمسة":5,"خمس":5,"خمسه":5,
+  "ستة":6,"ست":6,"سته":6,
+  "سبعة":7,"سبع":7,"سبعه":7,
+  "ثمانية":8,"ثمان":8,"تمانية":8,
+  "تسعة":9,"تسع":9,
+  "عشرة":10,"عشر":10,
+  "أحد عشر":11,"اثنا عشر":12,
+  "عشرين":20,"عشرون":20,"ثلاثين":30,
+  "أربعين":40,"خمسين":50,"ستين":60,
+  "سبعين":70,"ثمانين":80,"تسعين":90,
+  "مائة":100,"مئة":100,"مية":100,
+  "مئتين":200,"مائتين":200,
+  "ثلاثمائة":300,"أربعمائة":400,
+  "خمسمائة":500,"ستمائة":600,
+  "سبعمائة":700,"ثمانمائة":800,
+  "تسعمائة":900,
+  "ألف":1000,"ألفين":2000
  };
 
- try{
-  recognition.start();
- }catch(e){
-  setStatus("تعذر تشغيل الميكروفون.");
+ const tokens=text
+ .replace(/[،.]/g," ")
+ .split(/\s+/)
+ .filter(Boolean);
+
+ let total=0;
+ let group=0;
+ let found=false;
+
+ for(let i=0;i<tokens.length;i++){
+
+  let w=tokens[i];
+
+  if(w==="و")continue;
+
+  if(w==="فاصلة"||w==="فاصل"){
+
+   const decimal=tokens.slice(i+1)
+    .map(x=>words[x])
+    .filter(x=>x!==undefined)
+    .join("");
+
+   if(decimal.length){
+    return Number(total+group+"."+decimal);
+   }
+
+   return null;
+  }
+
+  if(words[w]!==undefined){
+
+   const n=words[w];
+   found=true;
+
+   if(n===1000){
+    total+=(group||1)*1000;
+    group=0;
+   }
+   else if(n===2000){
+    total+=2000;
+   }
+   else if(n>=100){
+    group+=(group%1000||0)*0+n;
+   }
+   else{
+    group+=n;
+   }
+  }
  }
+
+ if(!found)return null;
+
+ return total+group;
 }
 
-function fmt(number){
- return Number(number).toLocaleString("fr-FR",{
+function fmt(n){
+
+ return Number(n).toLocaleString("fr-FR",{
   maximumFractionDigits:2
  });
 }
 
-function finishReport(){
-
- const date=$("workDate").value;
- const parcel=$("parcel").value.trim();
+function finish(){
 
  const brut=Number(answers.brut);
  const surface=Number(answers.surface);
+ const fini=Number(answers.fini);
 
- if(surface<=0){
-  alert("يجب أن تكون المساحة أكبر من صفر.");
+ if(surface<=0||brut<=0||
+    (type==="FINI"&&fini<0)){
+
+  alert("القيم المدخلة غير صالحة.");
   return;
  }
 
  const lines=[
-  "📅 Date : "+date,
-  "🌱 Parcelle : "+parcel,
-  "📦 Type : "+reportType+" (CEBOLLINO)",
-  "🌾 Superficie : "+fmt(surface)+" m²",
-  "⚖️ Brut : "+fmt(brut)+" kg",
-  "📊 R. Brut : "+fmt(brut/surface)+" kg/m²"
+  "DATE : "+$("workDate").value,
+  "PARCELLE : "+$("parcel").value.trim(),
+  "TYPE : "+type+" (CEBOLLINO)",
+  "SUPERFICIE : "+fmt(surface)+" m²",
+  "BRUT : "+fmt(brut)+" kg",
+  "RENDEMENT BRUT : "+fmt(brut/surface)+" kg/m²"
  ];
 
- if(reportType==="FINI"){
-
-  const fini=Number(answers.fini);
-
-  if(brut<=0){
-   alert("يجب أن تكون كمية البروت أكبر من صفر لحساب الإيكار.");
-   return;
-  }
+ if(type==="FINI"){
 
   lines.push(
-   "✅ Fini : "+fmt(fini)+" kg",
-   "📊 R. Fini : "+fmt(fini/surface)+" kg/m²",
-   "📉 Écart : "+fmt((fini/brut-1)*100)+"%"
+   "FINI : "+fmt(fini)+" kg",
+   "RENDEMENT FINI : "+fmt(fini/surface)+" kg/m²",
+   "ECART : "+fmt((fini/brut-1)*100)+"%"
   );
  }
 
- $("report").textContent=lines.join("\n");
+ finalReport=lines.join("\n");
 
- $("answerArea").classList.add("hidden");
- $("confirmArea").classList.add("hidden");
+ $("progress").style.width="100%";
+ $("voiceCard").classList.add("hidden");
+ $("reportCard").classList.remove("hidden");
 
- $("question").textContent="تم إعداد التقرير بنجاح.";
+ $("report").textContent=finalReport;
 
- speak("تم إعداد التقرير بنجاح.");
+ speak("اكتمل التقرير بنجاح.");
+}
+
+function saveReport(){
+
+ if(saved){
+  $("saveStatus").textContent="تم حفظ هذا التقرير مسبقاً.";
+  return;
+ }
+
+ const records=JSON.parse(
+  localStorage.getItem("cebollino_records")||"[]"
+ );
+
+ records.unshift({
+  date:$("workDate").value,
+  parcel:$("parcel").value.trim(),
+  type:type,
+  report:finalReport
+ });
+
+ localStorage.setItem(
+  "cebollino_records",
+  JSON.stringify(records)
+ );
+
+ saved=true;
+
+ renderRecords();
+
+ $("saveStatus").textContent="Rapport enregistré.";
 }
 
 function copyReport(){
 
- const text=$("report").textContent;
+ if(!finalReport)return;
 
- if(text==="سيظهر التقرير بعد إكمال الأسئلة."){
-  alert("أكمل الأسئلة أولاً.");
-  return;
- }
+ if(navigator.clipboard&&window.isSecureContext){
 
- if(navigator.clipboard && window.isSecureContext){
-
-  navigator.clipboard.writeText(text)
-  .then(()=>{
-   $("saveStatus").textContent="تم نسخ التقرير.";
-  });
+  navigator.clipboard.writeText(finalReport)
+  .then(()=>$("saveStatus").textContent="Rapport copié.");
 
  }else{
 
   const area=document.createElement("textarea");
-  area.value=text;
+  area.value=finalReport;
   document.body.appendChild(area);
   area.select();
   document.execCommand("copy");
   area.remove();
 
-  $("saveStatus").textContent="تم نسخ التقرير.";
+  $("saveStatus").textContent="Rapport copié.";
  }
 }
 
-function saveRecord(){
+function newReport(){
 
- const text=$("report").textContent;
+ speechSynthesis.cancel();
 
- if(text==="سيظهر التقرير بعد إكمال الأسئلة."){
-  alert("أكمل التقرير أولاً.");
-  return;
- }
+ $("reportCard").classList.add("hidden");
+ $("setup").classList.remove("hidden");
 
- const records=JSON.parse(
- localStorage.getItem("cebollino_records")||"[]"
- );
+ $("parcel").value="";
+ $("saveStatus").textContent="";
 
- records.unshift({
-  date:$("workDate").value,
-  parcel:$("parcel").value,
-  type:reportType,
-  report:text
- });
+ current=0;
+ currentValue=null;
+ finalReport="";
+ saved=false;
 
- localStorage.setItem(
- "cebollino_records",
- JSON.stringify(records)
- );
-
- renderRecords();
-
- $("saveStatus").textContent="تم حفظ التقرير بنجاح.";
+ $("progress").style.width="0%";
 }
 
 function renderRecords(){
 
  const records=JSON.parse(
- localStorage.getItem("cebollino_records")||"[]"
+  localStorage.getItem("cebollino_records")||"[]"
  );
 
  $("records").innerHTML="";
 
- if(records.length===0){
-  $("records").textContent="لا توجد سجلات محفوظة.";
+ if(!records.length){
+  $("records").textContent="Aucun rapport enregistré.";
   return;
  }
 
- records.forEach(record=>{
+ records.forEach(r=>{
 
   const details=document.createElement("details");
+  details.className="record";
 
   const summary=document.createElement("summary");
 
   summary.textContent=
-  record.date+" — Parcelle "+record.parcel+
-  " — "+record.type;
+  r.date+" — "+r.parcel+" — "+r.type;
 
   const pre=document.createElement("pre");
   pre.className="report";
-  pre.textContent=record.report;
+  pre.textContent=r.report;
 
   details.append(summary,pre);
-
   $("records").append(details);
  });
 }
 
-function newEntry(){
+$("workDate").value=
+ new Date().toISOString().slice(0,10);
 
- step=0;
-
- Object.keys(answers).forEach(k=>delete answers[k]);
-
- pendingKey=null;
- pendingValue=null;
-
- $("parcel").value="";
- $("report").textContent="سيظهر التقرير بعد إكمال الأسئلة.";
-
- $("question").textContent="اختر نوع التقرير ثم ابدأ التسجيل.";
-
- $("answerArea").classList.add("hidden");
- $("confirmArea").classList.add("hidden");
-
- setStatus("");
-}
-
-$("workDate").value=new Date().toISOString().slice(0,10);
-
-setType("BRUT");
 renderRecords();
 
 </script>
