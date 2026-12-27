@@ -17,10 +17,7 @@ body{
  font-family:Arial,Tahoma,sans-serif;
 }
 
-.container{
- max-width:480px;
- margin:auto;
-}
+.container{max-width:480px;margin:auto}
 
 header{
  display:flex;
@@ -75,18 +72,11 @@ input{
  outline:none;
 }
 
-input:focus{
- border-color:#176b55;
-}
+input:focus{border-color:#176b55}
 
-.field{
- margin-bottom:15px;
-}
+.field{margin-bottom:15px}
 
-.types{
- display:flex;
- gap:9px;
-}
+.types{display:flex;gap:9px}
 
 button{
  border:0;
@@ -122,16 +112,9 @@ button{
  color:#176b55;
 }
 
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-.main-button{
- margin-top:5px;
- height:49px;
- font-size:15px;
-}
+.main-button{margin-top:5px;height:49px;font-size:15px}
 
 .hidden{display:none!important}
 
@@ -180,9 +163,7 @@ button:disabled{
  color:#176b55;
 }
 
-.listening{
- animation:pulse 1.2s infinite;
-}
+.listening{animation:pulse 1.2s infinite}
 
 @keyframes pulse{
  0%{box-shadow:0 0 0 0 #176b5540}
@@ -195,6 +176,11 @@ button:disabled{
  color:#829188;
  font-size:12px;
  min-height:20px;
+}
+
+.record-button{
+ height:49px;
+ font-size:15px;
 }
 
 .result{
@@ -229,9 +215,7 @@ button:disabled{
  margin-top:15px;
 }
 
-.confirm-actions button{
- flex:1;
-}
+.confirm-actions button{flex:1}
 
 .report{
  direction:ltr;
@@ -258,10 +242,7 @@ button:disabled{
  cursor:pointer;
 }
 
-.small{
- font-size:11px;
- color:#91a097;
-}
+.small{font-size:11px;color:#91a097}
 
 .footer{
  text-align:center;
@@ -284,7 +265,7 @@ button:disabled{
  <div style="font-size:25px">🌱</div>
 </header>
 
-<!-- بيانات التقرير -->
+<!-- البيانات الأساسية -->
 <div class="card" id="setup">
 
  <div class="section-title">Nouveau rapport</div>
@@ -329,8 +310,15 @@ button:disabled{
  <div class="mic" id="mic">🎙️</div>
 
  <div class="status" id="status">
-  Préparation...
+  استمع إلى السؤال ثم اضغط للتسجيل.
  </div>
+
+ <button id="recordBtn"
+  class="primary record-button"
+  style="margin-top:15px"
+  onclick="listen()">
+  🎙️ اضغط للتسجيل
+ </button>
 
  <div id="confirmArea" class="hidden">
 
@@ -342,11 +330,11 @@ button:disabled{
 
   <div class="confirm-actions">
    <button class="primary" onclick="confirmValue()">
-    ✓ Confirmer
+    ✓ تأكيد
    </button>
 
    <button class="secondary" onclick="retry()">
-    ↻ Réessayer
+    ↻ إعادة المحاولة
    </button>
   </div>
 
@@ -355,7 +343,7 @@ button:disabled{
  <button class="secondary"
   style="width:100%;margin-top:12px"
   onclick="repeatQuestion()">
-  🔊 Répéter la question
+  🔊 إعادة السؤال
  </button>
 
 </div>
@@ -389,7 +377,7 @@ button:disabled{
 
 </div>
 
-<!-- السجلات -->
+<!-- السجلات السابقة -->
 <div class="card">
  <div class="section-title">Historique</div>
  <div id="records" class="small">
@@ -412,6 +400,7 @@ let currentValue=null;
 let recognition=null;
 let finalReport="";
 let saved=false;
+let recording=false;
 
 const answers={};
 
@@ -450,6 +439,7 @@ const fields={
 const $=id=>document.getElementById(id);
 
 function setType(t){
+
  type=t;
 
  $("brutBtn").classList.toggle("active",t==="BRUT");
@@ -499,6 +489,7 @@ function start(){
  steps=fields[type];
  current=0;
  saved=false;
+ currentValue=null;
 
  $("setup").classList.add("hidden");
  $("reportCard").classList.add("hidden");
@@ -525,14 +516,18 @@ function ask(){
  $("question").textContent=item.question;
 
  $("confirmArea").classList.add("hidden");
+
+ $("recordBtn").classList.remove("hidden");
+ $("recordBtn").disabled=false;
+ $("recordBtn").textContent="🎙️ اضغط للتسجيل";
+
  $("mic").classList.remove("listening");
  $("mic").textContent="🎙️";
 
- $("status").textContent="استمع إلى السؤال...";
+ $("status").textContent=
+ "استمع إلى السؤال ثم اضغط للتسجيل.";
 
- speak(item.question,()=>{
-  setTimeout(listen,500);
- });
+ speak(item.question);
 }
 
 function listen(){
@@ -546,6 +541,12 @@ function listen(){
   return;
  }
 
+ if(recording)return;
+
+ if(recognition){
+  try{recognition.abort();}catch(e){}
+ }
+
  recognition=new SR();
 
  recognition.lang="ar-SA";
@@ -553,19 +554,29 @@ function listen(){
  recognition.interimResults=false;
  recognition.maxAlternatives=3;
 
- $("status").textContent="تحدث الآن...";
+ recording=true;
+
+ $("recordBtn").disabled=true;
+ $("recordBtn").textContent="جاري التسجيل...";
  $("mic").classList.add("listening");
+ $("status").textContent="أستمع إليك الآن...";
 
  recognition.onresult=e=>{
 
   const transcript=e.results[0][0].transcript;
   const value=parseNumber(transcript);
 
+  recording=false;
   $("mic").classList.remove("listening");
 
   if(value===null||value<0){
-   $("status").textContent="لم أفهم الرقم، حاول مجدداً.";
-   speak("لم أفهم الرقم. حاول مرة أخرى.");
+
+   $("status").textContent="لم أفهم الرقم. حاول مجدداً.";
+
+   $("recordBtn").disabled=false;
+   $("recordBtn").textContent="🎙️ إعادة التسجيل";
+
+   speak("لم أفهم الرقم، حاول مرة أخرى.");
    return;
   }
 
@@ -574,25 +585,36 @@ function listen(){
 
  recognition.onerror=e=>{
 
+  recording=false;
+
   $("mic").classList.remove("listening");
+  $("recordBtn").disabled=false;
+  $("recordBtn").textContent="🎙️ إعادة التسجيل";
 
-  if(e.error==="not-allowed"||
-     e.error==="service-not-allowed"){
-
-   $("status").textContent=
-   "يجب السماح باستخدام الميكروفون.";
-  }
-  else{
-   $("status").textContent=
-   "لم يتم التقاط الصوت. حاول مجدداً.";
-  }
+  $("status").textContent=
+   e.error==="not-allowed"||
+   e.error==="service-not-allowed"
+   ?"يرجى السماح باستخدام الميكروفون."
+   :"تعذر التقاط الصوت. حاول مجدداً.";
  };
 
- recognition.onend=()=>{};
+ recognition.onend=()=>{
+
+  recording=false;
+  $("mic").classList.remove("listening");
+
+  if($("confirmArea").classList.contains("hidden")){
+   $("recordBtn").disabled=false;
+   $("recordBtn").textContent="🎙️ اضغط للتسجيل";
+  }
+ };
 
  try{
   recognition.start();
  }catch(e){
+  recording=false;
+  $("recordBtn").disabled=false;
+  $("recordBtn").textContent="🎙️ إعادة التسجيل";
   $("status").textContent="تعذر تشغيل الميكروفون.";
  }
 }
@@ -602,6 +624,7 @@ function showValue(value){
  currentValue=value;
 
  $("confirmArea").classList.remove("hidden");
+ $("recordBtn").classList.add("hidden");
 
  $("number").textContent=
  value.toLocaleString("fr-FR");
@@ -620,6 +643,12 @@ function confirmValue(){
  answers[steps[current].key]=currentValue;
 
  currentValue=null;
+
+ askNext();
+}
+
+function askNext(){
+
  current++;
 
  ask();
@@ -630,12 +659,13 @@ function retry(){
  currentValue=null;
 
  $("confirmArea").classList.add("hidden");
+ $("recordBtn").classList.remove("hidden");
+ $("recordBtn").disabled=false;
+ $("recordBtn").textContent="🎙️ اضغط للتسجيل";
 
  $("status").textContent="أعد الإجابة من فضلك.";
 
- speak("أعد الإجابة من فضلك.",()=>{
-  setTimeout(listen,400);
- });
+ speak("أعد الإجابة من فضلك.");
 }
 
 function repeatQuestion(){
@@ -679,7 +709,6 @@ function arabicWordsToNumber(text){
   "ثمانية":8,"ثمان":8,"تمانية":8,
   "تسعة":9,"تسع":9,
   "عشرة":10,"عشر":10,
-  "أحد عشر":11,"اثنا عشر":12,
   "عشرين":20,"عشرون":20,"ثلاثين":30,
   "أربعين":40,"خمسين":50,"ستين":60,
   "سبعين":70,"ثمانين":80,"تسعين":90,
@@ -734,7 +763,7 @@ function arabicWordsToNumber(text){
     total+=2000;
    }
    else if(n>=100){
-    group+=(group%1000||0)*0+n;
+    group+=n;
    }
    else{
     group+=n;
@@ -788,6 +817,7 @@ function finish(){
  finalReport=lines.join("\n");
 
  $("progress").style.width="100%";
+
  $("voiceCard").classList.add("hidden");
  $("reportCard").classList.remove("hidden");
 
@@ -850,7 +880,15 @@ function copyReport(){
 
 function newReport(){
 
- speechSynthesis.cancel();
+ if(recognition){
+  try{recognition.abort();}catch(e){}
+ }
+
+ if(window.speechSynthesis){
+  speechSynthesis.cancel();
+ }
+
+ recording=false;
 
  $("reportCard").classList.add("hidden");
  $("setup").classList.remove("hidden");
